@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "run_id": "blog:2026-11-29:como-humandroid-entrena-robots-en-cordoba-para-tareas-de-la-industria",
+  "status": "prepared",
+  "local_date": "2026-11-29",
+  "created_at": "2026-11-29T08:05:55.039624Z",
+  "artifacts": {
+    "note": {
+      "path": "content/notas/como-humandroid-entrena-robots-en-cordoba-para-tareas-de-la-industria.md",
+      "sha256": "dc2518ccd194a006c94446aa4c9ba5f5a484131fdce5698651ebfad7f308426b"
+    },
+    "asset": {
+      "path": "static/images/stock/como-humandroid-entrena-robots-en-cordoba-para-tareas-de-la-industria.png",
+      "sha256": "ad34d7a735d507c506d3c9e7edae474e6dde4657b4cd4fb7b1cfac7269bae6b8"
+    },
+    "announcement": {
+      "path": "static/images/social/notes/como-humandroid-entrena-robots-en-cordoba-para-tareas-de-la-industria.jpg",
+      "sha256": "fca296a54f82018761c640ffb7a21da9c8ae5d7ec9d7bd077eda0b9f138d854b"
+    },
+    "queue": {
+      "path": ".automation/news/queue/news-queue.json",
+      "sha256": "73c4fc1407cacfb7a3984617b52a84f641ffc55d76ef0a4ff0c35b86a21d7063"
+    }
+  },
+  "sources": [
+    "https://www.puntal.com.ar/empresa/humandroid-la-empresa-cordobesa-que-les-ensena-oficios-los-robots-y-prepara-su-desembarco-brasil-y-mexico-n269028",
+    "https://cordobatechweek.com/side-events/inauguracion-humandroid/",
+    "https://www.humandro-id.com/post/new-hq-training-center-robots-moving-in",
+    "https://www.tgn.com.ar/prensa-y-novedades/novedades/robots-que-aprenden-de-las-personas/",
+    "https://www.forbesargentina.com/innovacion/la-startup-cordobesa-les-ensena-trabajar-robots-humanoides-planea-alquilarlos-us-7000-mes-n103361",
+    "https://y-tec.com.ar/es/nosotros"
+  ]
+}
