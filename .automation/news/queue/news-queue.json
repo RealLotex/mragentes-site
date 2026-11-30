@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": 53,
-  "updated_at": "2026-11-29T08:05:55.039624Z",
+  "revision": 54,
+  "updated_at": "2026-11-30T13:32:11.545885Z",
   "items": [
     {
       "schema_version": 1,
@@ -1635,6 +1635,31 @@
       "consumed_by": "como-humandroid-entrena-robots-en-cordoba-para-tareas-de-la-industria",
       "consumed_at": "2026-11-29T08:05:55.039624Z",
       "id": "news-v1-29e14ee2ff7444d0"
+    },
+    {
+      "schema_version": 1,
+      "title": "Clarín y La Nación anunciaron acciones legales por el uso de sus notas en IA",
+      "canonical_url": "https://www.clarin.com/sociedad/clarin-inicio-acciones-legales-plataformas-ia-usan-contenidos-autorizacion-contraprestacion_0_eZOPFZqLjh.html",
+      "source": "Clarín",
+      "entity": "Clarín",
+      "published_at": "2026-11-28T12:00:00Z",
+      "discovered_at": "2026-11-30T13:32:11.545885Z",
+      "status": "consumed",
+      "evidence": [
+        {
+          "url": "https://www.clarin.com/sociedad/clarin-inicio-acciones-legales-plataformas-ia-usan-contenidos-autorizacion-contraprestacion_0_eZOPFZqLjh.html",
+          "claim": "Los diarios cuestionan el uso de sus publicaciones para entrenar modelos y responder consultas. Editorial Perfil ya había demandado a OpenAI y Microsoft."
+        }
+      ],
+      "tags": [
+        "ia",
+        "argentina",
+        "periodismo",
+        "derechos de autor"
+      ],
+      "consumed_by": "clarin-y-la-nacion-anunciaron-acciones-legales-por-el-uso-de-sus-notas-en-ia",
+      "consumed_at": "2026-11-30T13:32:11.545885Z",
+      "id": "news-v1-8eb444dd58c20869"
     }
   ]
 }
