@@ -40,3 +40,5 @@ Cuando la venta queda registrada, el sistema descuenta la unidad del inventario.
 ## Dónde vuelve a intervenir el equipo
 
 La bandeja permite que una persona tome la conversación con su historial. Un cambio de talle, por ejemplo, puede pasar a una vendedora que revise la compra y acuerde el cambio. Para el local, una forma de evaluar la automatización es seguir un pedido completo, desde la consulta hasta la salida de mercadería, y comprobar si el inventario sigue siendo confiable al final del día. Esa revisión permite saber qué parte del trabajo resolvió la IA y qué parte todavía necesita al equipo. [Documentación de AWAM sobre atención](https://www.awam.lat/como-funciona/atencion-con-ia) · [Cómo revisar una automatización en el trabajo cotidiano](/notas/de-la-demo-al-sistema-automatizar-con-ia-sin-perder-el-control/)
+
+Los comercios interesados en conocer la plataforma pueden consultar sus funcionalidades, integraciones y opciones de implementación. [Visitá awam.lat](https://www.awam.lat/?utm_source=chatgpt.com) para conocer cómo funciona el sistema y evaluar su aplicación en tu negocio.
