@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": 54,
-  "updated_at": "2026-11-30T13:32:11.545885Z",
+  "revision": 55,
+  "updated_at": "2026-12-01T07:59:41.097170Z",
   "items": [
     {
       "schema_version": 1,
@@ -1660,6 +1660,32 @@
       "consumed_by": "clarin-y-la-nacion-anunciaron-acciones-legales-por-el-uso-de-sus-notas-en-ia",
       "consumed_at": "2026-11-30T13:32:11.545885Z",
       "id": "news-v1-8eb444dd58c20869"
+    },
+    {
+      "schema_version": 1,
+      "title": "Auroria, la IA argentina que guía a los alumnos con preguntas",
+      "canonical_url": "https://www.continental.com.ar/2026-11-30/daniela-bujan-nos-hablo-de-auroria-la-primera-ia-pedagogica-argentina-153114/",
+      "source": "Radio Continental",
+      "entity": "Radio Continental",
+      "published_at": "2026-11-30T12:00:00Z",
+      "discovered_at": "2026-12-01T07:59:41.097170Z",
+      "status": "consumed",
+      "evidence": [
+        {
+          "url": "https://www.continental.com.ar/2026-11-30/daniela-bujan-nos-hablo-de-auroria-la-primera-ia-pedagogica-argentina-153114/",
+          "claim": "Ya se probó en colegios de Buenos Aires. La plataforma da pistas para resolver ejercicios y deja en manos del docente la evaluación del aprendizaje."
+        }
+      ],
+      "tags": [
+        "ia",
+        "argentina",
+        "educacion",
+        "docentes",
+        "aprendizaje"
+      ],
+      "consumed_by": "auroria-la-ia-argentina-que-guia-a-los-alumnos-con-preguntas",
+      "consumed_at": "2026-12-01T07:59:41.097170Z",
+      "id": "news-v1-c0e0714cbac3068d"
     }
   ]
 }
