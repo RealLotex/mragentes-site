@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "run_id": "blog:2026-12-01:auroria-la-ia-argentina-que-guia-a-los-alumnos-con-preguntas",
+  "status": "prepared",
+  "local_date": "2026-12-01",
+  "created_at": "2026-12-01T07:59:41.097170Z",
+  "artifacts": {
+    "note": {
+      "path": "content/notas/auroria-la-ia-argentina-que-guia-a-los-alumnos-con-preguntas.md",
+      "sha256": "417037a4d172cfc5906664858a9440fca114e9974c36c66117a7ec1e3cc609d7"
+    },
+    "asset": {
+      "path": "static/images/stock/auroria-la-ia-argentina-que-guia-a-los-alumnos-con-preguntas.png",
+      "sha256": "52b3d605fe5d9a28356a37e54439e9f0ea6b3574b28abce1ee844a382f476d3e"
+    },
+    "announcement": {
+      "path": "static/images/social/notes/auroria-la-ia-argentina-que-guia-a-los-alumnos-con-preguntas.jpg",
+      "sha256": "c5e9184f4b5a7fac119d45cd3e6c87b00701d262afc9ea96d616f71dae23e9d5"
+    },
+    "queue": {
+      "path": ".automation/news/queue/news-queue.json",
+      "sha256": "cff7e0501f401d51f9a74f9af0bcc0a26007f3224084c5eb07cd56ac1ded362e"
+    }
+  },
+  "sources": [
+    "https://www.continental.com.ar/2026-11-30/daniela-bujan-nos-hablo-de-auroria-la-primera-ia-pedagogica-argentina-153114/",
+    "https://www.lagaceta.com.ar/nota/1126457/sociedad/emprendedora-creo-ia-busca-frenar-uso-automatico-chatgpt-escuela",
+    "https://www.auroria.com.ar/alumnos",
+    "https://www.auroria.com.ar/docentes",
+    "https://www.auroria.com.ar/preguntas-frecuentes",
+    "https://doi.org/10.1073/pnas.2422633122"
+  ]
+}
