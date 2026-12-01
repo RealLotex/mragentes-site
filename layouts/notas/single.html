@@ -20,7 +20,7 @@
 
   <header class="note-head">
     <p class="note-kicker">IA y automatización</p>
-    <h1>{{ .Title }}</h1>
+    <h1>{{ with .Params.title_markdown }}{{ $.RenderString . }}{{ else }}{{ .Title }}{{ end }}</h1>
     {{- with .Description }}<p class="note-deck">{{ . }}</p>{{ end }}
     <div class="note-dateline">
       <time datetime="{{ .Date.Format "2006-01-02" }}">{{ partial "note-icon.html" "calendar" }}{{ .Date | time.Format ":date_long" }}</time>

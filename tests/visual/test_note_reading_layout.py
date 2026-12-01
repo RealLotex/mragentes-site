@@ -48,6 +48,21 @@ def test_note_opens_with_headline_metadata_assigned_image_and_share_controls(tmp
         assert (tmp_path / "public" / source.lstrip("/")).is_file()
 
 
+@pytest.mark.trace("NOTE-LAYOUT-001")
+@pytest.mark.red_expected
+@pytest.mark.visual
+def test_note_can_link_its_headline_without_changing_the_share_title(tmp_path: Path) -> None:
+    _build(tmp_path, [
+        ("latest", "2020-01-02", 'title_markdown: "[latest](https://example.com/)"'),
+        ("older", "2020-01-01", ""),
+    ])
+    note = _note(tmp_path)
+    assert '<h1><a href="https://example.com/">latest</a></h1>' in note
+    assert 'data-share-title="latest"' in note
+    older = (tmp_path / "public/notas/older/index.html").read_text(encoding="utf-8")
+    assert "<h1>older</h1>" in older
+
+
 @pytest.mark.trace("NOTE-LAYOUT-002")
 @pytest.mark.red_expected
 @pytest.mark.visual
