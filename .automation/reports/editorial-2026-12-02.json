@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "run_id": "editorial:2026-12-02",
+  "status": "prepared",
+  "local_date": "2026-12-02",
+  "created_at": "2026-12-02T08:07:36.609961Z",
+  "branch": "automation/editorial/2026-12-02",
+  "note_slug": "como-el-hospital-italiano-usa-ia-para-consultar-historias-clinicas",
+  "selected_news_ids": [
+    "news-v1-0593bd78e1ce02bc"
+  ],
+  "artifacts": {
+    "manifest": ".automation/blog/2026-12-02-como-el-hospital-italiano-usa-ia-para-consultar-historias-clinicas.json",
+    "note": "content/notas/como-el-hospital-italiano-usa-ia-para-consultar-historias-clinicas.md",
+    "cover": "static/images/stock/como-el-hospital-italiano-usa-ia-para-consultar-historias-clinicas.png",
+    "announcement": "static/images/social/notes/como-el-hospital-italiano-usa-ia-para-consultar-historias-clinicas.jpg",
+    "queue": ".automation/news/queue/news-queue.json"
+  },
+  "validation": {
+    "local_guards": "green",
+    "ci": "pending"
+  },
+  "external_effects": "pending protected merge and deployment"
+}

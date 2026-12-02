@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": 55,
-  "updated_at": "2026-12-01T07:59:41.097170Z",
+  "revision": 56,
+  "updated_at": "2026-12-02T08:07:36.609961Z",
   "items": [
     {
       "schema_version": 1,
@@ -1686,6 +1686,31 @@
       "consumed_by": "auroria-la-ia-argentina-que-guia-a-los-alumnos-con-preguntas",
       "consumed_at": "2026-12-01T07:59:41.097170Z",
       "id": "news-v1-c0e0714cbac3068d"
+    },
+    {
+      "schema_version": 1,
+      "title": "Cómo el Hospital Italiano usa IA para consultar historias clínicas",
+      "canonical_url": "https://www.itsitio.com/ar/eventos/de-la-salud-a-la-robotica-los-casos-argentinos-que-aws-destaco-en-reinvent-2026/",
+      "source": "ITSitio Argentina",
+      "entity": "ITSitio Argentina",
+      "published_at": "2026-11-30T12:00:00Z",
+      "discovered_at": "2026-12-02T08:07:36.609961Z",
+      "status": "consumed",
+      "evidence": [
+        {
+          "url": "https://www.itsitio.com/ar/eventos/de-la-salud-a-la-robotica-los-casos-argentinos-que-aws-destaco-en-reinvent-2026/",
+          "claim": "TANA GPT busca datos en la historia clínica e indica su origen cuando puede. Qué vieron los médicos que lo probaron en una guardia porteña."
+        }
+      ],
+      "tags": [
+        "inteligencia-artificial",
+        "argentina",
+        "salud",
+        "automatizacion"
+      ],
+      "consumed_by": "como-el-hospital-italiano-usa-ia-para-consultar-historias-clinicas",
+      "consumed_at": "2026-12-02T08:07:36.609961Z",
+      "id": "news-v1-0593bd78e1ce02bc"
     }
   ]
 }

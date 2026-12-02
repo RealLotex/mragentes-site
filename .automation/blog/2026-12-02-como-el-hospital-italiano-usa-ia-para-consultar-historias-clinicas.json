@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "run_id": "blog:2026-12-02:como-el-hospital-italiano-usa-ia-para-consultar-historias-clinicas",
+  "status": "prepared",
+  "local_date": "2026-12-02",
+  "created_at": "2026-12-02T08:07:36.609961Z",
+  "artifacts": {
+    "note": {
+      "path": "content/notas/como-el-hospital-italiano-usa-ia-para-consultar-historias-clinicas.md",
+      "sha256": "38df1ff929766019107b08e5842cc5f300acef688d9b490414ff38369fd33e79"
+    },
+    "asset": {
+      "path": "static/images/stock/como-el-hospital-italiano-usa-ia-para-consultar-historias-clinicas.png",
+      "sha256": "6f598f00d85e6a8e8a06c754eed05eb5bcc9dcdf4e073c47522b24176fef3030"
+    },
+    "announcement": {
+      "path": "static/images/social/notes/como-el-hospital-italiano-usa-ia-para-consultar-historias-clinicas.jpg",
+      "sha256": "bf15ef17133a8d8ca311b72e1fa8dfe5d0720e1cebc899e48336818a94904f18"
+    },
+    "queue": {
+      "path": ".automation/news/queue/news-queue.json",
+      "sha256": "8f09254200f1c0a1bae0651be99ba3fbfe074c42660836c6e7a51082977efa40"
+    }
+  },
+  "sources": [
+    "https://www.itsitio.com/ar/eventos/de-la-salud-a-la-robotica-los-casos-argentinos-que-aws-destaco-en-reinvent-2026/",
+    "https://www1.hospitalitaliano.org.ar/hiba/es/news/tana-gpt-inteligencia-artificial-al-servicio-de-nuestra-historia-clinica-electronica",
+    "https://journals.sagepub.com/doi/10.3233/SHTI250813",
+    "https://pubmed.ncbi.nlm.nih.gov/40775831/"
+  ]
+}
