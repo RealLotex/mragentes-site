@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": 56,
-  "updated_at": "2026-12-02T08:07:36.609961Z",
+  "revision": 57,
+  "updated_at": "2026-12-03T08:01:00.742188Z",
   "items": [
     {
       "schema_version": 1,
@@ -1711,6 +1711,31 @@
       "consumed_by": "como-el-hospital-italiano-usa-ia-para-consultar-historias-clinicas",
       "consumed_at": "2026-12-02T08:07:36.609961Z",
       "id": "news-v1-0593bd78e1ce02bc"
+    },
+    {
+      "schema_version": 1,
+      "title": "Qué descubrió la UBA al poner a debatir a dos modelos de IA",
+      "canonical_url": "https://www.uba.ar/index.php/ubanoticias/noticias/1451",
+      "source": "Universidad de Buenos Aires",
+      "entity": "Universidad de Buenos Aires",
+      "published_at": "2026-12-02T12:00:00Z",
+      "discovered_at": "2026-12-03T08:01:00.742188Z",
+      "status": "consumed",
+      "evidence": [
+        {
+          "url": "https://www.uba.ar/index.php/ubanoticias/noticias/1451",
+          "claim": "En una prueba de la UBA, leer un debate mejoró los aciertos de las personas. Cuando otra IA evaluó los argumentos, el resultado dependió del modelo."
+        }
+      ],
+      "tags": [
+        "inteligencia-artificial",
+        "argentina",
+        "investigacion",
+        "automatizacion"
+      ],
+      "consumed_by": "que-descubrio-la-uba-al-poner-a-debatir-a-dos-modelos-de-ia",
+      "consumed_at": "2026-12-03T08:01:00.742188Z",
+      "id": "news-v1-682e1e0d984e46ad"
     }
   ]
 }
