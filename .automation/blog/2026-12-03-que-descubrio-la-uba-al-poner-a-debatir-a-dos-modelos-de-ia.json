@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "run_id": "blog:2026-12-03:que-descubrio-la-uba-al-poner-a-debatir-a-dos-modelos-de-ia",
+  "status": "prepared",
+  "local_date": "2026-12-03",
+  "created_at": "2026-12-03T08:01:00.742188Z",
+  "artifacts": {
+    "note": {
+      "path": "content/notas/que-descubrio-la-uba-al-poner-a-debatir-a-dos-modelos-de-ia.md",
+      "sha256": "c14df43c908f3d5b6b29fbd6405a2c55de1eb3e00f25344b01e6849b0345774d"
+    },
+    "asset": {
+      "path": "static/images/stock/que-descubrio-la-uba-al-poner-a-debatir-a-dos-modelos-de-ia.png",
+      "sha256": "fb37b325e88c43d8ec0464e24f6a32748ec60e244639c1fc2ecfb1c01cd14613"
+    },
+    "announcement": {
+      "path": "static/images/social/notes/que-descubrio-la-uba-al-poner-a-debatir-a-dos-modelos-de-ia.jpg",
+      "sha256": "8d69e4e4e703fc5e2b8f436a0a6f9408404e7db5865f0c17a4c6169ac5dd6b82"
+    },
+    "queue": {
+      "path": ".automation/news/queue/news-queue.json",
+      "sha256": "97a0a5ca2465d66a5c3a28399e039f7d2e196aed2e6195aebe5d3b8a729d930e"
+    }
+  },
+  "sources": [
+    "https://www.uba.ar/index.php/ubanoticias/noticias/1451",
+    "https://arxiv.org/html/2610.28539v1",
+    "https://www.ambito.com/tecnologia/cientificos-la-uba-descubrieron-una-paradoja-la-inteligencia-artificial-el-debate-la-confunde-n6351812"
+  ]
+}
