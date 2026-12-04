@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": 57,
-  "updated_at": "2026-12-03T08:01:00.742188Z",
+  "revision": 58,
+  "updated_at": "2026-12-04T08:03:45.419594Z",
   "items": [
     {
       "schema_version": 1,
@@ -1736,6 +1736,32 @@
       "consumed_by": "que-descubrio-la-uba-al-poner-a-debatir-a-dos-modelos-de-ia",
       "consumed_at": "2026-12-03T08:01:00.742188Z",
       "id": "news-v1-682e1e0d984e46ad"
+    },
+    {
+      "schema_version": 1,
+      "title": "SAVIA, la IA argentina que cruza labores del campo con órdenes de trabajo",
+      "canonical_url": "https://www.noticiasdecampo.com/2026/12/03/sima-lanza-savia-el-agente-de-inteligencia-artificial-que-trabaja-las-24-horas-y-automatiza-tareas-en-el-campo/",
+      "source": "Noticias de Campo",
+      "entity": "Noticias de Campo",
+      "published_at": "2026-12-03T12:00:00Z",
+      "discovered_at": "2026-12-04T08:03:45.419594Z",
+      "status": "consumed",
+      "evidence": [
+        {
+          "url": "https://www.noticiasdecampo.com/2026/12/03/sima-lanza-savia-el-agente-de-inteligencia-artificial-que-trabaja-las-24-horas-y-automatiza-tareas-en-el-campo/",
+          "claim": "El agente de SIMA consulta lotes y campañas, cruza labores y puede preparar órdenes. Qué se puede hacer por voz y quién autoriza los cambios."
+        }
+      ],
+      "tags": [
+        "inteligencia-artificial",
+        "agro",
+        "argentina",
+        "automatizacion",
+        "mcp"
+      ],
+      "consumed_by": "savia-la-ia-argentina-que-cruza-labores-del-campo-con-ordenes-de-trabajo",
+      "consumed_at": "2026-12-04T08:03:45.419594Z",
+      "id": "news-v1-3c6b97b95cf627f8"
     }
   ]
 }

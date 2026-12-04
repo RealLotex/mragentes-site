@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "run_id": "blog:2026-12-04:savia-la-ia-argentina-que-cruza-labores-del-campo-con-ordenes-de-trabajo",
+  "status": "prepared",
+  "local_date": "2026-12-04",
+  "created_at": "2026-12-04T08:03:45.419594Z",
+  "artifacts": {
+    "note": {
+      "path": "content/notas/savia-la-ia-argentina-que-cruza-labores-del-campo-con-ordenes-de-trabajo.md",
+      "sha256": "96df63fca9b8437ef95000b0bf67dbdd8a6e9d2c318f679c46ebd5f6eabc3ca3"
+    },
+    "asset": {
+      "path": "static/images/stock/savia-la-ia-argentina-que-cruza-labores-del-campo-con-ordenes-de-trabajo.png",
+      "sha256": "4e58ac62e8623db1f919d133df3bc29246f2acc346d7f44449ed2ded8545ff61"
+    },
+    "announcement": {
+      "path": "static/images/social/notes/savia-la-ia-argentina-que-cruza-labores-del-campo-con-ordenes-de-trabajo.jpg",
+      "sha256": "cc7a67c3282f7cc6c58edc9e7bd4d17e06f565b90c48cdd4bb47a853aa0ed0f4"
+    },
+    "queue": {
+      "path": ".automation/news/queue/news-queue.json",
+      "sha256": "e28eb0f76d381a178720544d3f6dd925f31e790e4610bfc88a6df21ae1ca0391"
+    }
+  },
+  "sources": [
+    "https://www.noticiasdecampo.com/2026/12/03/sima-lanza-savia-el-agente-de-inteligencia-artificial-que-trabaja-las-24-horas-y-automatiza-tareas-en-el-campo/",
+    "https://help.sima.ag/es/articles/18692742-savia-la-ia-de-sima-que-es-y-cual-usar",
+    "https://help.sima.ag/es/articles/18692753-savia-consultivo-consulta-tus-datos-de-sima-escribiendo-o-hablando",
+    "https://help.sima.ag/es/articles/18692731-savia-mcp-que-es-como-funciona-y-como-pedir-acceso"
+  ]
+}
