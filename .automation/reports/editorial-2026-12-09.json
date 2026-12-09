@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "run_id": "editorial:2026-12-09",
+  "status": "prepared",
+  "local_date": "2026-12-09",
+  "created_at": "2026-12-09T11:23:50.290468Z",
+  "branch": "automation/editorial/2026-12-09",
+  "note_slug": "volamos-com-llega-a-argentina-con-una-ia-que-cotiza-viajes-por-whatsapp",
+  "selected_news_ids": [
+    "news-v1-2c17f7fa5628eabd"
+  ],
+  "artifacts": {
+    "manifest": ".automation/blog/2026-12-09-volamos-com-llega-a-argentina-con-una-ia-que-cotiza-viajes-por-whatsapp.json",
+    "note": "content/notas/volamos-com-llega-a-argentina-con-una-ia-que-cotiza-viajes-por-whatsapp.md",
+    "cover": "static/images/stock/volamos-com-llega-a-argentina-con-una-ia-que-cotiza-viajes-por-whatsapp.png",
+    "announcement": "static/images/social/notes/volamos-com-llega-a-argentina-con-una-ia-que-cotiza-viajes-por-whatsapp.jpg",
+    "queue": ".automation/news/queue/news-queue.json"
+  },
+  "validation": {
+    "local_guards": "green",
+    "ci": "pending"
+  },
+  "external_effects": "pending protected merge and deployment"
+}

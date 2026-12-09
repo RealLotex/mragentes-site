@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "run_id": "blog:2026-12-09:volamos-com-llega-a-argentina-con-una-ia-que-cotiza-viajes-por-whatsapp",
+  "status": "prepared",
+  "local_date": "2026-12-09",
+  "created_at": "2026-12-09T11:23:50.290468Z",
+  "artifacts": {
+    "note": {
+      "path": "content/notas/volamos-com-llega-a-argentina-con-una-ia-que-cotiza-viajes-por-whatsapp.md",
+      "sha256": "32fd958c5b912b903602f812b90207bfd0da64923d19af1e856b31bacb86a9cc"
+    },
+    "asset": {
+      "path": "static/images/stock/volamos-com-llega-a-argentina-con-una-ia-que-cotiza-viajes-por-whatsapp.png",
+      "sha256": "2537c3d1563d2ce6b86378f15f533f543a7ae350b7f58a532b808f3ee77fd562"
+    },
+    "announcement": {
+      "path": "static/images/social/notes/volamos-com-llega-a-argentina-con-una-ia-que-cotiza-viajes-por-whatsapp.jpg",
+      "sha256": "6c684cd4bdc38dab8c84e6b3df2a2d3655f5415ab8ae8e20b015a7d636568eca"
+    },
+    "queue": {
+      "path": ".automation/news/queue/news-queue.json",
+      "sha256": "31eb315a0f84c687ce3d3b0ded3eab909069f48e5e6079f88dc0be3cc6f9fc26"
+    }
+  },
+  "sources": [
+    "https://mercado.com.ar/tecnologia/volamos-com-inicia-operaciones-en-la-argentina-con-un-asistente-de-ia-por-whatsapp",
+    "https://volamos.com/nosotros",
+    "https://volamos.com/paquetes-a-brasil"
+  ]
+}
