@@ -1,3 +1,4 @@
+import re
 from pathlib import Path
 
 import pytest
@@ -31,3 +32,10 @@ def test_notes_offer_push_in_context_with_one_real_control() -> None:
     assert sum(template.count('data-push-btn') for template in (article, index, footer, invitation)) == 0
     assert control.count('data-push-btn') == control.count('data-push-status') == 1
     assert 'hidden aria-pressed="false"' in control
+
+
+@pytest.mark.trace("PUSH-DISCOVERY-003")
+@pytest.mark.red_expected
+def test_push_control_hidden_state_wins_over_button_display() -> None:
+    styles = source("assets/css/main.css")
+    assert re.search(r"\[data-push-btn\]\[hidden\]\s*\{\s*display:\s*none;\s*\}", styles)
