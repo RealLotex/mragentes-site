@@ -28,6 +28,9 @@ def _build(tmp_path: Path, notes: list[tuple[str, str, str]], body: str = "Texto
         shutil.copytree(ROOT / "assets/authors", tmp_path / "assets/authors")
     (tmp_path / "layouts/notas").mkdir()
     shutil.copyfile(ROOT / "layouts/notas/single.html", tmp_path / "layouts/notas/single.html")
+    shutil.copyfile(ROOT / "layouts/notas/list.html", tmp_path / "layouts/notas/list.html")
+    for name in ("push-control.html", "push-invitation.html"):
+        shutil.copyfile(ROOT / "layouts/partials" / name, tmp_path / "layouts/partials" / name)
     for partial in (ROOT / "layouts/partials").glob("note-*.html"):
         shutil.copyfile(partial, tmp_path / "layouts/partials" / partial.name)
     for partial in (ROOT / "layouts/partials").glob("home-*.html"):
@@ -204,3 +207,19 @@ def test_site_uses_brand_orange_and_reserves_green_for_note_promotion() -> None:
     assert green_colors("".join(re.findall(promo_blocks, css))), "The note CTA must keep its green"
     outside_promo = green_colors(re.sub(promo_blocks, "", css))
     assert not outside_promo, f"Green styles outside the note CTA: {sorted(outside_promo)}"
+
+
+@pytest.mark.trace("PUSH-DISCOVERY-002")
+@pytest.mark.red_expected
+@pytest.mark.visual
+def test_hugo_renders_one_push_control_with_discovery_links(tmp_path: Path) -> None:
+    home = _build(tmp_path, [("latest", "2020-01-02", "")], body="Texto de la nota.")
+    index = (tmp_path / "public/notas/index.html").read_text(encoding="utf-8")
+    note = (tmp_path / "public/notas/latest/index.html").read_text(encoding="utf-8")
+    assert home.count("data-push-btn") == 1
+    assert 'id="avisos"' not in home
+    for page in (index, note):
+        assert page.count('id="avisos"') == page.count("data-push-btn") == 1
+        assert 'href="#avisos"' in page and 'href="/notas/index.xml"' in page
+    assert index.index('id="avisos"') < index.index('id="q"')
+    assert note.index("Texto de la nota.") < note.index('id="avisos"')
