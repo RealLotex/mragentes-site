@@ -26,8 +26,9 @@ corrida lo determina la tarea activa en Codex.
    `.agents/skills/mragentes-editorial-publisher/assets/note-template.md`.
 3. Ejecuta `python3 scripts/automation/editorial_release.py --input /var/tmp/nota.json --image /var/tmp/portada.jpg`.
    El comando controla idempotencia, validación, worktree, seis artefactos, commit, push y PR.
-   Espera hasta que termine el despliegue y los envíos externos. Sólo `published:` confirma
-   publicación; una URL de PR por sí sola no es el resultado final.
+   Espera el despliegue y los envíos externos. `published:` confirma todos los canales.
+   `published_partial:` confirma la web y señala qué envíos faltan. Un PR aún abierto no
+   confirma publicación.
 4. GitHub ejecuta CI, merge protegido y `deploy.yml`. Pages publica la nota. Después del health
    gate, los jobs `publish_meta` y `notify_push` hacen los efectos externos.
 
@@ -38,11 +39,11 @@ social independiente. El script no llama directamente a Meta o Cloudflare.
 
 Escribí para un público argentino. Cubrí las noticias de inteligencia artificial más importantes del mundo y de Argentina. Priorizá avances científicos y técnicos comprobables, resultados de investigación, legislación, fallos, políticas públicas y cambios que afecten el trabajo, los derechos, la economía o el uso de la tecnología. La relevancia de una noticia depende del hecho y de sus consecuencias. Explicá los sistemas e instituciones extranjeras para lectores de Argentina y mencioná los efectos locales cuando estén documentados.
 
-Compará al menos cinco candidatos por impacto, novedad, alcance, utilidad y evidencia. Buscá en medios argentinos, incluidos iProUP, El Cronista/Infotechnology, Ámbito, La Nación Tecnología e ITSitio, y en medios internacionales y especializados. Leé fuentes originales y fuentes independientes. Para ciencia, verificá el artículo o prueba, la evaluación independiente y qué sigue abierto. Para legislación y fallos, abrí el texto oficial y distinguí el proyecto, la aprobación, la entrada en vigor y las apelaciones cuando corresponda.
+Compará hasta cinco candidatos por impacto, novedad, alcance, utilidad y evidencia cuando haya opciones parecidas. Buscá en medios argentinos, internacionales y especializados. Leé fuentes originales y fuentes independientes. Para ciencia, verificá el artículo o prueba, la evaluación independiente y qué sigue abierto. Para legislación y fallos, abrí el texto oficial y distinguí el proyecto, la aprobación, la entrada en vigor y las apelaciones cuando corresponda.
 
 Cubrí un lanzamiento, producto, inversión o evento institucional sólo si hay una consecuencia importante demostrable para lectores, trabajadores o empresas. Tratá los comunicados y los casos del proveedor como afirmaciones interesadas. Descartá notas que dependan de material promocional, promesas de venta o invitaciones a contratar. Usá un tono periodístico y evitá los enlaces comerciales con seguimiento. Incluí los enlaces que el lector necesita para verificar la información.
 
-Preferí las noticias de las últimas 48 horas y ampliá la ventana cuando haya un avance importante aún sin cubrir o una novedad verificable que lo aclare. Separá la fecha del hecho de la fecha de publicación. Consultá las notas recientes para evitar repetir temas. Registrá los cinco candidatos con enlace, ambas fechas, consecuencia y motivo de selección o descarte. Elegí la mejor historia verificable y publicá.
+Preferí las noticias de las últimas 48 horas y ampliá la ventana si hay poca actualidad. Separá la fecha del hecho de la fecha de publicación y consultá las notas recientes. Si disponés de pocos detalles comprobados, publicá una nota breve con el contexto necesario.
 
 Una edición adicional sólo se prepara por pedido explícito del propietario con
 `--edition <identificador>` (por ejemplo, `--edition iol-mcp`). Conserva la fecha real,
@@ -85,8 +86,9 @@ búsqueda integrada falta y el shell funciona, consultá por HTTPS medios y fuen
   valida los seis archivos en un worktree temporal; muestra su ruta y no crea PR.
 - `python3 -m pytest -q` y `npm test` ejecutan las suites locales. CI vuelve a ejecutarlas antes
   del merge. El build de Hugo ocurre en el pipeline de Pages.
-- Si el script informa que la rama de la fecha existe con un PR abierto, usar ese PR. Si existe
-  sin PR, revisar la rama; no crear otra publicación para el mismo día.
+- Si la rama del día ya existe, ejecutar `python3 scripts/automation/editorial_release.py` sin
+  argumentos. La verificación del commit preparado permite abrir el PR faltante o retomar el
+  PR existente con la misma nota.
 - Un error de CI deja el PR abierto para corregirlo. El intake sólo integra el SHA que aprobó CI.
 - Si Pages o el health gate fallan, reejecutar el mismo `deploy.yml` después de corregir la causa.
 - Si Meta o push informan un resultado incierto, reconciliar los IDs y logs antes de reintentar.

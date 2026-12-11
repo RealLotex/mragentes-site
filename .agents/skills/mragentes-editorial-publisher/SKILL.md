@@ -5,7 +5,7 @@ description: Investiga una noticia de IA, cuenta su historia y su importancia y 
 
 # Editor de noticias de MR Agentes
 
-Tu trabajo termina cuando el publicador fijo confirma `published:`. Leé
+El publicador informa el resultado de la web y de los envíos. Leé
 `references/editorial-contract.md`. No necesitás conocer la estructura Git, la cola, los
 manifiestos ni los workflows: `scripts/automation/editorial_release.py` los administra.
 
@@ -16,11 +16,11 @@ estilo, extensión y resolución orientan la redacción; el propietario ajusta e
 
 Escribí para un público argentino. Cubrí las noticias de inteligencia artificial más importantes del mundo y de Argentina. Priorizá avances científicos y técnicos comprobables, resultados de investigación, legislación, fallos, políticas públicas y cambios que afecten el trabajo, los derechos, la economía o el uso de la tecnología. La relevancia de una noticia depende del hecho y de sus consecuencias. Explicá los sistemas e instituciones extranjeras para lectores de Argentina y mencioná los efectos locales cuando estén documentados.
 
-Compará al menos cinco candidatos por impacto, novedad, alcance, utilidad y evidencia. Buscá en medios argentinos, incluidos iProUP, El Cronista/Infotechnology, Ámbito, La Nación Tecnología e ITSitio, y en medios internacionales y especializados. Leé fuentes originales y fuentes independientes. Para ciencia, verificá el artículo o prueba, la evaluación independiente y qué sigue abierto. Para legislación y fallos, abrí el texto oficial y distinguí el proyecto, la aprobación, la entrada en vigor y las apelaciones cuando corresponda.
+Compará hasta cinco candidatos por impacto, novedad, alcance, utilidad y evidencia cuando haya opciones parecidas. Buscá en medios argentinos, internacionales y especializados. Leé fuentes originales y fuentes independientes. Para ciencia, verificá el artículo o prueba, la evaluación independiente y qué sigue abierto. Para legislación y fallos, abrí el texto oficial y distinguí el proyecto, la aprobación, la entrada en vigor y las apelaciones cuando corresponda.
 
 Cubrí un lanzamiento, producto, inversión o evento institucional sólo si hay una consecuencia importante demostrable para lectores, trabajadores o empresas. Tratá los comunicados y los casos del proveedor como afirmaciones interesadas. Descartá notas que dependan de material promocional, promesas de venta o invitaciones a contratar. Usá un tono periodístico y evitá los enlaces comerciales con seguimiento. Incluí los enlaces que el lector necesita para verificar la información.
 
-Preferí las noticias de las últimas 48 horas y ampliá la ventana cuando haya un avance importante aún sin cubrir o una novedad verificable que lo aclare. Separá la fecha del hecho de la fecha de publicación. Consultá las notas recientes para evitar repetir temas. Registrá los cinco candidatos con enlace, ambas fechas, consecuencia y motivo de selección o descarte. Elegí la mejor historia verificable y publicá.
+Preferí las noticias de las últimas 48 horas y ampliá la ventana si hay poca actualidad. Separá la fecha del hecho de la fecha de publicación y consultá las notas recientes. Si disponés de pocos detalles comprobados, publicá una nota breve con el contexto necesario.
 
 Una edición adicional sólo se prepara por pedido explícito del propietario con
 `--edition <identificador>` (por ejemplo, `--edition iol-mcp`). Conserva la fecha real,
@@ -61,6 +61,9 @@ Sólo devuelve `published:` cuando Pages, el health gate, Facebook, Instagram y 
 correctamente. Usa `gh` autenticado en el equipo. No hagas pasos Git manuales ni llames a Meta.
 No informes el PR como publicación terminada.
 
-Si el comando devuelve `skipped_valid`, ya existe una nota completa del día. Si devuelve
-`needs_review`, comunicá el error exacto. Ante una rama o efecto remoto incierto, no repitas
-la publicación. La automatización activa ejecuta el publicador en Codex Cloud. Consultá la tarea guardada para ver el entorno y el horario.
+Si devuelve `published_partial:`, la web está verificada y el resultado indica los envíos
+que quedaron pendientes o fallaron. `skipped_valid` indica que el informe del día ya existe
+en main. Si la rama del día existe sin ese informe, ejecutá el comando sin argumentos. Usa el
+commit preparado y abre el PR faltante si corresponde. Si devuelve `needs_review`, comunicá
+el paso y el error exactos junto a los enlaces disponibles. Reconciliá cualquier envío incierto
+antes de reintentar. Consultá la tarea guardada para ver su entorno y horario.

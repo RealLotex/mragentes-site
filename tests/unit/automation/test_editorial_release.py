@@ -244,6 +244,7 @@ def test_failed_deploy_is_not_reported_as_published() -> None:
         [
             {"state": "MERGED", "mergeCommit": {"oid": "a" * 40}},
             [{"databaseId": 42, "status": "completed", "conclusion": "failure"}],
+            {"jobs": [{"name": "deploy", "conclusion": "failure"}]},
         ]
     )
 
@@ -259,6 +260,88 @@ def test_failed_deploy_is_not_reported_as_published() -> None:
             run=run,
             sleep=lambda _: None,
         )
+
+
+@pytest.mark.trace("EDITORIAL-RELEASE-010")
+@pytest.mark.red_expected
+def test_delivery_failure_preserves_the_verified_web_result() -> None:
+    responses = iter([
+        {"state": "MERGED", "mergeCommit": {"oid": "a" * 40}},
+        [{"databaseId": 42, "status": "completed", "conclusion": "failure"}],
+        {"jobs": [
+            {"name": "deploy", "conclusion": "success"},
+            {"name": "wait_for_publication", "conclusion": "success"},
+            {"name": "publish_meta (riemann)", "conclusion": "failure"},
+            {"name": "notify_push (riemann)", "conclusion": "success"},
+        ]},
+    ])
+    outcome = wait_for_release(
+        "https://github.com/RealLotex/mragentes-site/pull/86",
+        "https://mragentes.com.ar/notas/riemann/",
+        attempts=1,
+        interval=0,
+        run=lambda *_: json.dumps(next(responses)),
+    )
+    assert outcome.startswith("published_partial: https://mragentes.com.ar/notas/riemann/")
+    assert "Meta: failure" in outcome and "Web Push: success" in outcome
+
+
+@pytest.mark.trace("EDITORIAL-RELEASE-011")
+@pytest.mark.red_expected
+def test_resume_opens_the_missing_pr_for_the_existing_prepared_commit(monkeypatch) -> None:
+    day = datetime.now(editorial_release.TIMEZONE).date().isoformat()
+    branch = f"automation/editorial/{day}"
+    report_path = f".automation/reports/editorial-{day}.json"
+    expected_paths = [
+        f".automation/blog/{day}-riemann.json",
+        ".automation/news/queue/news-queue.json",
+        report_path,
+        "content/notas/riemann.md",
+        "static/images/social/notes/riemann.jpg",
+        "static/images/stock/riemann.jpg",
+    ]
+    commit = "a" * 40
+    base = "b" * 40
+    url = "https://github.com/RealLotex/mragentes-site/pull/87"
+    calls = []
+
+    def run(command, *_, **__):
+        calls.append(command)
+        match command[1]:
+            case "ls-tree":
+                return ""
+            case "ls-remote":
+                return f"{commit}\trefs/heads/{branch}"
+            case "rev-list":
+                return f"{commit} {base}"
+            case "diff":
+                return "\n".join(expected_paths)
+            case "show":
+                return json.dumps({
+                    "branch": branch, "local_date": day, "note_slug": "riemann",
+                    "status": "prepared", "artifacts": dict(zip(
+                        ("manifest", "queue", "note", "announcement", "cover"),
+                        (path for path in expected_paths if path != report_path),
+                    )),
+                })
+            case "api":
+                return "ahead" if command[-1] == ".status" else "true"
+            case "pr":
+                return "[]" if command[2] == "list" else url
+            case "fetch":
+                return ""
+            case _:
+                raise AssertionError(command)
+
+    monkeypatch.setattr(editorial_release, "_run", run)
+    monkeypatch.setattr(
+        editorial_release, "wait_for_release", lambda pr, note: f"{pr} {note}",
+    )
+    result = editorial_release.release(None, None)
+    assert result == f"{url} https://mragentes.com.ar/notas/riemann/"
+    assert not any(command[1] in ("push", "commit", "worktree") for command in calls)
+    created = [command for command in calls if command[:3] == ["gh", "pr", "create"]]
+    assert len(created) == 1 and created[0][created[0].index("--head") + 1] == branch
 
 
 @pytest.mark.trace("EDITORIAL-RELEASE-009")

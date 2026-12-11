@@ -86,5 +86,7 @@ def test_extra_release_bypasses_only_daily_guard_and_is_idempotent(tmp_path, mon
     monkeypatch.setattr(Path, "rmdir", lambda self: None)
     result = publisher.release(payload, image, dry_run=True, edition="iol-mcp")
     assert result.startswith("skipped_valid:" if existing else "dry_run_valid:")
-    assert ["git", "ls-remote", "--heads", "origin", f"automation/editorial/{day}-iol-mcp"] in calls
+    assert [
+        "git", "ls-remote", "--heads", "origin", f"refs/heads/automation/editorial/{day}-iol-mcp",
+    ] in calls
     assert not any(command[:2] == ["git", "push"] for command in calls)
