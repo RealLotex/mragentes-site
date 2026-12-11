@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "run_id": "blog:2026-12-10:la-hipotesis-de-riemann-ya-tiene-una-prueba-verificada-con-ayuda-de-ia",
+  "status": "prepared",
+  "local_date": "2026-12-10",
+  "created_at": "2026-12-11T00:17:54.002252Z",
+  "artifacts": {
+    "note": {
+      "path": "content/notas/la-hipotesis-de-riemann-ya-tiene-una-prueba-verificada-con-ayuda-de-ia.md",
+      "sha256": "69c30de998e12e809bfb5ce2b14ec74e3e1188d090d745f49bb5e5495252c550"
+    },
+    "asset": {
+      "path": "static/images/stock/la-hipotesis-de-riemann-ya-tiene-una-prueba-verificada-con-ayuda-de-ia.jpg",
+      "sha256": "945240277e351b4deacc64e0a8e0cbb5c8398a5d13ae322eafb55bfae91cabc6",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Georg_Friedrich_Bernhard_Riemann.jpeg",
+      "creator": "Autor desconocido, Wikimedia Commons",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "announcement": {
+      "path": "static/images/social/notes/la-hipotesis-de-riemann-ya-tiene-una-prueba-verificada-con-ayuda-de-ia.jpg",
+      "sha256": "c630c7b644090f30f84c6a5b3b35fbce8fe21c63cc3a71d3c6a04f629762d9fb"
+    },
+    "queue": {
+      "path": ".automation/news/queue/news-queue.json",
+      "sha256": "3bd736c9b9048e04d3384852cac53550310a7c8c4fe25d166d911d5a7cccf01e"
+    }
+  },
+  "sources": [
+    "https://www.claymath.org/news/millennium-prize-problems-update/",
+    "https://alpo.ge/remark.pdf",
+    "https://www.sciencenews.org/article/riemann-hypothesis-solved-math-ai",
+    "https://github.com/leanprover-community/riemann-hypothesis",
+    "https://www.claymath.org/millennium/riemann-hypothesis/",
+    "https://www.claymath.org/millennium-problems/rules/"
+  ]
+}
