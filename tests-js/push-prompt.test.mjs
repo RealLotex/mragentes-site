@@ -65,8 +65,8 @@ describe("Invitación para activar avisos", () => {
     expect(h.panel.hidden).toBe(true);
     await vi.advanceTimersByTimeAsync(1);
     expect(h.panel.hidden).toBe(false);
-    expect(h.panel.textContent).toContain("Tu competencia ya usa IA.");
-    expect(h.panel.textContent).toContain("Activá las notificaciones para mantenerte actualizado");
+    expect(h.panel.textContent).toContain("Enterate cuando salga la próxima nota");
+    expect(h.panel.textContent).toContain("Un aviso por cada nota de IA y automatización, sin dejar tu correo.");
     expect(h.panel.querySelector(".push-prompt-row")?.contains(h.activate)).toBe(true);
     expect(h.panel.querySelector(".push-prompt-row")?.querySelector("#push-prompt-copy")).not.toBeNull();
     expect(h.activate.querySelector("svg")).not.toBeNull();
