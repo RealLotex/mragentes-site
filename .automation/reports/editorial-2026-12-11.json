@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "run_id": "editorial:2026-12-11",
+  "status": "prepared",
+  "local_date": "2026-12-11",
+  "created_at": "2026-12-11T08:01:51.373619Z",
+  "branch": "automation/editorial/2026-12-11",
+  "note_slug": "reino-unido-investiga-las-restricciones-de-meta-a-los-asistentes-de-ia-en-whatsapp",
+  "selected_news_ids": [
+    "news-v1-6331078b4b76c8b5"
+  ],
+  "artifacts": {
+    "manifest": ".automation/blog/2026-12-11-reino-unido-investiga-las-restricciones-de-meta-a-los-asistentes-de-ia-en-whatsapp.json",
+    "note": "content/notas/reino-unido-investiga-las-restricciones-de-meta-a-los-asistentes-de-ia-en-whatsapp.md",
+    "cover": "static/images/stock/reino-unido-investiga-las-restricciones-de-meta-a-los-asistentes-de-ia-en-whatsapp.jpg",
+    "announcement": "static/images/social/notes/reino-unido-investiga-las-restricciones-de-meta-a-los-asistentes-de-ia-en-whatsapp.jpg",
+    "queue": ".automation/news/queue/news-queue.json"
+  },
+  "validation": {
+    "local_guards": "green",
+    "ci": "pending"
+  },
+  "external_effects": "pending protected merge and deployment"
+}
