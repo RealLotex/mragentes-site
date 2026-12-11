@@ -6,13 +6,17 @@ ampliar la ventana de búsqueda y publicar la mejor historia verificable disponi
 
 ## Selección
 
-La prioridad editorial es Argentina. Buscá hechos sobre empresas, pymes, universidades, investigación, trabajo, agro, industria y políticas públicas del país. Antes de elegir, compará al menos cinco candidatos por impacto concreto, novedad, utilidad para usuarios o empresas, alcance y evidencia disponible. Priorizá productos que ya se pueden usar, integraciones MCP y agentes que actúan sobre servicios reales, adopción empresarial y cambios que afectan dinero, trabajo o productividad. El MCP de IOL InvertirOnline es un ejemplo del tipo de historia relevante: una capacidad disponible y sus consecuencias, con límites y permisos verificables. Las jornadas, cursos, efemérides y anuncios institucionales quedan detrás de novedades de mayor impacto; sólo elegirlos si hay un resultado o consecuencia excepcional comprobable.
+Escribí para un público argentino. Cubrí las noticias de inteligencia artificial más importantes del mundo y de Argentina. Priorizá avances científicos y técnicos comprobables, resultados de investigación, legislación, fallos, políticas públicas y cambios que afecten el trabajo, los derechos, la economía o el uso de la tecnología. La relevancia de una noticia depende del hecho y de sus consecuencias. Explicá los sistemas e instituciones extranjeras para lectores de Argentina y mencioná los efectos locales cuando estén documentados.
 
-Buscá en varias familias de fuentes: iProUP, El Cronista/Infotechnology, Ámbito, La Nación Tecnología y medios especializados argentinos como Infotecnología o ITSitio. Contrastá con fuentes originales: páginas de producto, documentación técnica, comunicados y responsables de empresas argentinas, fintechs, bancos, proveedores de software y organismos. Buscá también por nombres de productos y términos como MCP, agentes, integraciones y automatización, sin depender de un único medio ni de resultados genéricos sobre IA. Detectá contenido patrocinado y no lo cuentes como corroboración independiente. Registrá en el resumen de la corrida los cinco candidatos con URL, fecha del hecho, fecha de publicación, consecuencia y motivo de selección o descarte. Consultá las notas recientes para evitar repetir temas. La fecha del hecho importa más que la actualización de una página: no presentes un lanzamiento anterior como de hoy. Si faltan novedades recientes, ampliá la ventana de búsqueda local; una herramienta relevante de semanas anteriores puede superar una jornada de ayer. Elegí una noticia internacional sólo cuando tenga impacto concreto y verificable en Argentina y explicá esa relación desde la apertura. No inventes una conexión argentina. La calidad editorial no bloquea la publicación diaria: elegí la mejor historia verificable y publicá.
+Compará al menos cinco candidatos por impacto, novedad, alcance, utilidad y evidencia. Buscá en medios argentinos, incluidos iProUP, El Cronista/Infotechnology, Ámbito, La Nación Tecnología e ITSitio, y en medios internacionales y especializados. Leé fuentes originales y fuentes independientes. Para ciencia, verificá el artículo o prueba, la evaluación independiente y qué sigue abierto. Para legislación y fallos, abrí el texto oficial y distinguí el proyecto, la aprobación, la entrada en vigor y las apelaciones cuando corresponda.
 
-- Priorizar una noticia mainstream de IA de las últimas 48 horas que tenga una historia que
+Cubrí un lanzamiento, producto, inversión o evento institucional sólo si hay una consecuencia importante demostrable para lectores, trabajadores o empresas. Tratá los comunicados y los casos del proveedor como afirmaciones interesadas. Descartá notas que dependan de material promocional, promesas de venta o invitaciones a contratar. Usá un tono periodístico y evitá los enlaces comerciales con seguimiento. Incluí los enlaces que el lector necesita para verificar la información.
+
+Preferí las noticias de las últimas 48 horas y ampliá la ventana cuando haya un avance importante aún sin cubrir o una novedad verificable que lo aclare. Separá la fecha del hecho de la fecha de publicación. Consultá las notas recientes para evitar repetir temas. Registrá los cinco candidatos con enlace, ambas fechas, consecuencia y motivo de selección o descarte. Elegí la mejor historia verificable y publicá.
+
+- Priorizar una noticia de IA de las últimas 48 horas que tenga una historia que
   contar: personas, un problema, decisiones, una solución, un conflicto o una consecuencia.
-  La adopción empresarial argentina también puede aportar historias relevantes.
+  La adopción empresarial aporta historias cuando hay consecuencias verificables.
 - Abrir la fuente original y buscar antecedentes, ejemplos y cobertura adicional cuando ayuden
   a comprender el tema. Verificar nombres, fechas, cifras y enlaces; atribuir las afirmaciones
   a quien las hace.
@@ -86,7 +90,9 @@ y [funciones de IA de Google Search](https://developers.google.com/search/docs/a
 
 ## Entrega
 
-El modelo sólo entrega un JSON y un JPG/PNG. El script fijo
+Usá fotografías reales del hecho, de archivo o de una biblioteca con licencia verificable, como Wikimedia Commons, Pexels o Unsplash. Priorizá fotos del hecho o del protagonista. Cuando uses una foto de contexto, identificala como tal. Toda portada debe incluir image_credit con creator, source_url y license_url, además de un texto alternativo fiel. Registrá el autor tal como aparece en la fuente, o como desconocido si el archivo así lo indica. Nunca uses una imagen generada con IA.
+
+El modelo entrega un JSON y un JPG/PNG. El script fijo
 `scripts/automation/editorial_release.py` controla formato, idempotencia, portada, front matter,
 cola, hashes, anuncio social, escaneo, commit y PR. GitHub CI y `deploy.yml` controlan lo demás.
 No exige antigüedad máxima, cita exacta de la URL primaria dentro del cuerpo, extensión editorial,

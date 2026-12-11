@@ -156,6 +156,20 @@ def test_build_note_uses_closed_front_matter_and_one_story() -> None:
     assert front["aliases"] == []
 
 
+@pytest.mark.trace("EDITORIAL-RELEASE-003")
+@pytest.mark.red_expected
+def test_build_note_keeps_photo_attribution_for_the_web() -> None:
+    credit = {
+        "creator": "Ana Pérez",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Test.jpg",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    }
+    local_day = date(2026, 12, 10)
+    submission = validate_submission(_submission() | {"image_credit": credit}, local_day)
+    note = build_note(submission, local_day, "noticia", "noticia.jpg")
+    assert yaml.safe_load(note.split("---", 2)[1])["image_credit"] == credit
+
+
 @pytest.mark.trace("EDITORIAL-RELEASE-004")
 @pytest.mark.red_expected
 def test_documented_script_invocation_loads_repo_modules() -> None:
