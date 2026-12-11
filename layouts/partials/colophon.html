@@ -49,12 +49,11 @@
 
     <div>
       <h2>Avisos de nota nueva</h2>
-      <div class="push-row">
-        <button class="btn btn--ghost" type="button" data-push-btn hidden aria-pressed="false">Avisarme cuando publique</button>
-      </div>
-      <p class="form-note" data-push-status style="margin-top:.6rem">
-        Un aviso por cada nota nueva. También hay <a href="{{ "/notas/index.xml" | relURL }}">RSS</a>.
-      </p>
+      {{ if and (eq .Section "notas") (or .IsPage .IsSection) }}
+      <p><a href="#avisos">Recibir avisos</a> · <a href="{{ "/notas/index.xml" | relURL }}">RSS</a></p>
+      {{ else }}
+      {{ partial "push-control.html" . }}
+      {{ end }}
     </div>
 
   </div>
