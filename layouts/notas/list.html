@@ -25,6 +25,9 @@
 </section>
 
 <section class="band band--tight sheet">
+  <div class="col-wide">
+    {{ partial "push-invitation.html" . }}
+  </div>
 
   {{- /* El filtro trabaja sobre las filas ya renderizadas. Sin JavaScript el
          formulario no aparece y el índice completo sigue estando. */ -}}

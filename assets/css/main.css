@@ -1375,6 +1375,18 @@ a.topic:hover { border-color: var(--minio); color: var(--minio-ink); background:
 .social a:hover { border-color: var(--ink); color: var(--minio-ink); background: var(--bone); }
 
 /* Aviso de notificaciones: control real, con estado. */
+.push-invitation {
+  margin-block: var(--s-3);
+  padding: var(--s-3);
+  border: var(--hair) solid var(--rule);
+  border-radius: .9rem;
+  background: var(--bone);
+  scroll-margin-top: calc(var(--header-h) + 1rem);
+}
+.push-invitation h2 { margin-block: .35rem .5rem; font-size: var(--t-lg); }
+[data-push-status]:empty { display: none; }
+@media print { .push-invitation { display: none; } }
+
 .push-row {
   display: flex;
   flex-wrap: wrap;
