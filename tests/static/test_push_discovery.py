@@ -1,5 +1,7 @@
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -7,7 +9,9 @@ def source(path):
     return (ROOT / path).read_text(encoding="utf-8")
 
 
-def test_notes_offer_push_in_context_with_one_real_control():
+@pytest.mark.trace("PUSH-DISCOVERY-001")
+@pytest.mark.red_expected
+def test_notes_offer_push_in_context_with_one_real_control() -> None:
     article = source("layouts/notas/single.html")
     index = source("layouts/notas/list.html")
     footer = source("layouts/partials/colophon.html")
