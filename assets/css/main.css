@@ -1384,6 +1384,7 @@ a.topic:hover { border-color: var(--minio); color: var(--minio-ink); background:
   scroll-margin-top: calc(var(--header-h) + 1rem);
 }
 .push-invitation h2 { margin-block: .35rem .5rem; font-size: var(--t-lg); }
+[data-push-btn][hidden] { display: none; }
 [data-push-status]:empty { display: none; }
 @media print { .push-invitation { display: none; } }
 
