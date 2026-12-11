@@ -107,6 +107,7 @@
     {{- end }}
 
     <div class="prose note-prose" data-note-text>{{ .Content }}</div>
+    {{ partial "push-invitation.html" . }}
     <footer class="note-end">
       {{- with .Params.tags }}
       <p class="key">Temas de esta nota</p>
