@@ -38,7 +38,12 @@ def test_model_only_researches_and_calls_one_fixed_release_command() -> None:
     assert task["conversation"] == "new"
     assert task["skill"] == "mragentes-editorial-publisher"
     prompt = task["prompt"].casefold()
-    for term in ("noticia mainstream", "últimas 48 horas", "imagen", "editorial_release.py"):
+    for term in (
+        "noticias de inteligencia artificial más importantes",
+        "últimas 48 horas",
+        "fotografías reales",
+        "editorial_release.py",
+    ):
         assert term in prompt, trace_message("TASK-INPUT-002", f"prompt lacks {term}")
     for old_step in ("create_blob", "create_tree", "git worktree add", "github_get_repo"):
         assert old_step not in prompt

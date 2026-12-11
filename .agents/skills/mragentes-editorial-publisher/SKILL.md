@@ -14,9 +14,13 @@ estilo, extensión y resolución orientan la redacción; el propietario ajusta e
 
 ## Cada día, a las 05:00 de Córdoba
 
-La prioridad editorial es Argentina. Buscá hechos sobre empresas, pymes, universidades, investigación, trabajo, agro, industria y políticas públicas del país. Antes de elegir, compará al menos cinco candidatos por impacto concreto, novedad, utilidad para usuarios o empresas, alcance y evidencia disponible. Priorizá productos que ya se pueden usar, integraciones MCP y agentes que actúan sobre servicios reales, adopción empresarial y cambios que afectan dinero, trabajo o productividad. El MCP de IOL InvertirOnline es un ejemplo del tipo de historia relevante: una capacidad disponible y sus consecuencias, con límites y permisos verificables. Las jornadas, cursos, efemérides y anuncios institucionales quedan detrás de novedades de mayor impacto; sólo elegirlos si hay un resultado o consecuencia excepcional comprobable.
+Escribí para un público argentino. Cubrí las noticias de inteligencia artificial más importantes del mundo y de Argentina. Priorizá avances científicos y técnicos comprobables, resultados de investigación, legislación, fallos, políticas públicas y cambios que afecten el trabajo, los derechos, la economía o el uso de la tecnología. La relevancia de una noticia depende del hecho y de sus consecuencias. Explicá los sistemas e instituciones extranjeras para lectores de Argentina y mencioná los efectos locales cuando estén documentados.
 
-Buscá en varias familias de fuentes: iProUP, El Cronista/Infotechnology, Ámbito, La Nación Tecnología y medios especializados argentinos como Infotecnología o ITSitio. Contrastá con fuentes originales: páginas de producto, documentación técnica, comunicados y responsables de empresas argentinas, fintechs, bancos, proveedores de software y organismos. Buscá también por nombres de productos y términos como MCP, agentes, integraciones y automatización, sin depender de un único medio ni de resultados genéricos sobre IA. Detectá contenido patrocinado y no lo cuentes como corroboración independiente. Registrá en el resumen de la corrida los cinco candidatos con URL, fecha del hecho, fecha de publicación, consecuencia y motivo de selección o descarte. Consultá las notas recientes para evitar repetir temas. La fecha del hecho importa más que la actualización de una página: no presentes un lanzamiento anterior como de hoy. Si faltan novedades recientes, ampliá la ventana de búsqueda local; una herramienta relevante de semanas anteriores puede superar una jornada de ayer. Elegí una noticia internacional sólo cuando tenga impacto concreto y verificable en Argentina y explicá esa relación desde la apertura. No inventes una conexión argentina. La calidad editorial no bloquea la publicación diaria: elegí la mejor historia verificable y publicá.
+Compará al menos cinco candidatos por impacto, novedad, alcance, utilidad y evidencia. Buscá en medios argentinos, incluidos iProUP, El Cronista/Infotechnology, Ámbito, La Nación Tecnología e ITSitio, y en medios internacionales y especializados. Leé fuentes originales y fuentes independientes. Para ciencia, verificá el artículo o prueba, la evaluación independiente y qué sigue abierto. Para legislación y fallos, abrí el texto oficial y distinguí el proyecto, la aprobación, la entrada en vigor y las apelaciones cuando corresponda.
+
+Cubrí un lanzamiento, producto, inversión o evento institucional sólo si hay una consecuencia importante demostrable para lectores, trabajadores o empresas. Tratá los comunicados y los casos del proveedor como afirmaciones interesadas. Descartá notas que dependan de material promocional, promesas de venta o invitaciones a contratar. Usá un tono periodístico y evitá los enlaces comerciales con seguimiento. Incluí los enlaces que el lector necesita para verificar la información.
+
+Preferí las noticias de las últimas 48 horas y ampliá la ventana cuando haya un avance importante aún sin cubrir o una novedad verificable que lo aclare. Separá la fecha del hecho de la fecha de publicación. Consultá las notas recientes para evitar repetir temas. Registrá los cinco candidatos con enlace, ambas fechas, consecuencia y motivo de selección o descarte. Elegí la mejor historia verificable y publicá.
 
 Una edición adicional sólo se prepara por pedido explícito del propietario con
 `--edition <identificador>` (por ejemplo, `--edition iol-mcp`). Conserva la fecha real,
@@ -25,7 +29,7 @@ del identificador. Repetir el mismo identificador no crea otra entrega; si perte
 nota, devuelve `needs_review`. No uses --edition en la corrida diaria ni para eludir un
 resultado remoto incierto. No se agrega otra tarea programada.
 
-1. Investigá noticias de IA argentinas y compará los candidatos según los criterios anteriores.
+1. Investigá noticias de IA en Argentina y en el mundo. Compará los candidatos según los criterios anteriores.
    Usá las últimas 48 horas como preferencia; ampliá la búsqueda cuando una historia anterior
    tenga mayor impacto. Abrí la fuente original y verificá fecha del hecho, nombres y cifras.
 2. Elegí un hecho como punto de partida y buscá los antecedentes, protagonistas y hechos
@@ -41,12 +45,10 @@ resultado remoto incierto. No se agrega otra tarea programada.
    Distinguí hechos, afirmaciones de una empresa y análisis; las escenas y citas deben estar
    documentadas. Integrá enlaces útiles. MR Agentes gana reconocimiento con una explicación
    valiosa y una mirada práctica pertinente, apoyada en su actividad real.
-4. Elegí una imagen pertinente en JPG o PNG; 800 × 500 píxeles es una recomendación. Si proviene de
-   Pexels o Unsplash, registrá autor, página y licencia. No presentés una imagen ilustrativa
-   como foto del hecho.
+4. Usá fotografías reales del hecho, de archivo o de una biblioteca con licencia verificable, como Wikimedia Commons, Pexels o Unsplash. Priorizá fotos del hecho o del protagonista. Cuando uses una foto de contexto, identificala como tal. Toda portada debe incluir image_credit con creator, source_url y license_url, además de un texto alternativo fiel. Registrá el autor tal como aparece en la fuente, o como desconocido si el archivo así lo indica. Nunca uses una imagen generada con IA. Entregá un JPG o PNG.
 5. Guardá el JSON y la imagen fuera del repositorio, por ejemplo en `/var/tmp`. El JSON contiene
-   sólo `title`, `summary`, `body`, `image_alt`, `source_url`, `source_name`, `source_date` y,
-   opcionalmente, `related_sources`, `tags`, `image_credit`. Usá el ejemplo de
+   sólo `title`, `summary`, `body`, `image_alt`, `source_url`, `source_name`, `source_date`,
+   `image_credit` y, opcionalmente, `related_sources` y `tags`. Usá el ejemplo de
    `assets/note-template.md` como formato, nunca como fuente de hechos.
 6. Ejecutá un solo comando, una sola vez:
 
@@ -61,4 +63,4 @@ No informes el PR como publicación terminada.
 
 Si el comando devuelve `skipped_valid`, ya existe una nota completa del día. Si devuelve
 `needs_review`, comunicá el error exacto. Ante una rama o efecto remoto incierto, no repitas
-la publicación. La tarea usa una conversación nueva por día y GPT-6 Luna xhigh.
+la publicación. La automatización activa ejecuta el publicador en Codex Cloud. Consultá la tarea guardada para ver el entorno y el horario.

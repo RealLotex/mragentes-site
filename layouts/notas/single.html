@@ -85,7 +85,10 @@
     {{- with .Params.image }}
     <figure class="note-figure">
       {{ partial "note-image.html" (dict "page" $ "large" 1200 "small" 640 "sizes" "(min-width: 78rem) 48rem, (min-width: 62rem) 58vw, 100vw" "loading" "eager" "priority" true) }}
-      <figcaption>{{ $.Params.image_caption | default $.Params.image_alt | default $.Title }}</figcaption>
+      <figcaption>
+        {{- $.Params.image_caption | default $.Params.image_alt | default $.Title -}}
+        {{- with $.Params.image_credit }} · Crédito <a href="{{ .source_url }}">{{ .creator }}</a> · <a href="{{ .license_url }}">Licencia</a>{{ end -}}
+      </figcaption>
     </figure>
     {{- end }}
 

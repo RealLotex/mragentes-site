@@ -51,6 +51,25 @@ def test_note_opens_with_headline_metadata_assigned_image_and_share_controls(tmp
 @pytest.mark.trace("NOTE-LAYOUT-001")
 @pytest.mark.red_expected
 @pytest.mark.visual
+def test_note_caption_links_to_the_photo_and_its_license(tmp_path: Path) -> None:
+    image = (
+        'image: "/images/stock/fixture.png"\n'
+        'image_alt: "Retrato histórico de una investigadora"\n'
+        'image_credit:\n'
+        '  creator: "Ana Pérez"\n'
+        '  source_url: "https://commons.wikimedia.org/wiki/File:Test.jpg"\n'
+        '  license_url: "https://creativecommons.org/licenses/by/4.0/"'
+    )
+    _build(tmp_path, [("latest", "2020-01-02", image)])
+    caption = _note(tmp_path).split("<figcaption>", 1)[1].split("</figcaption>", 1)[0]
+    assert "Retrato histórico de una investigadora" in caption
+    assert '<a href="https://commons.wikimedia.org/wiki/File:Test.jpg">Ana Pérez</a>' in caption
+    assert '<a href="https://creativecommons.org/licenses/by/4.0/">Licencia</a>' in caption
+
+
+@pytest.mark.trace("NOTE-LAYOUT-001")
+@pytest.mark.red_expected
+@pytest.mark.visual
 def test_note_can_link_its_headline_without_changing_the_share_title(tmp_path: Path) -> None:
     _build(tmp_path, [
         ("latest", "2020-01-02", 'title_markdown: "[latest](https://example.com/)"'),

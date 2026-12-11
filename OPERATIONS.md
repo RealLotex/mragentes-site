@@ -2,27 +2,26 @@
 
 ## Servicio esperado
 
-La tarea `mr-agentes-noticias` corre todos los días a las 05:00 de `America/Cordoba`.
-Inicia una conversación nueva con GPT-6 Luna xhigh. Publica una nota cada día; la actualidad de
-los dos días anteriores es una preferencia editorial. La calidad editorial no bloquea la
+La tarea activa está programada todos los días a las 05:00 de `America/Argentina/Cordoba`.
+Publica una nota cada día y prefiere hechos de las últimas 48 horas. La calidad editorial no bloquea la
 publicación diaria. El propietario administra su estándar mediante el prompt de la tarea.
 `skipped_valid` sólo corresponde a una nota del día ya registrada en main. Si hay un error
 técnico o un estado remoto incierto, informa `needs_review`. Una nota integrada genera una publicación en Facebook,
 una publicación en Instagram y un push luego de que la web esté disponible.
 
-La computadora debe permanecer encendida y la aplicación de escritorio, abierta. La tarea usa el
-proyecto local registrado `MR Agentes`; su ruta configurada debe resolver a un repositorio Git
-existente. La publicación cotidiana depende de una sesión `gh` válida en el llavero del sistema.
-Comprobar el acceso con `gh auth status` y el permiso de escritura con
-`gh api repos/RealLotex/mragentes-site --jq .permissions.push`, sin mostrar credenciales.
+La tarea activa corre en Codex Cloud. Parte de un checkout limpio de `origin/main` y comprueba
+el permiso con `gh api repos/RealLotex/mragentes-site --jq .permissions.push`. El archivo
+`.automation/schedules/editorial.json` conserva los datos del registro histórico, que configuraba
+una conversación nueva, la zona `America/Cordoba` y el modelo `gpt-6-luna`. El entorno de la
+corrida lo determina la tarea activa en Codex.
 
 ## Qué hace cada corrida
 
-1. El modelo investiga una noticia mainstream de IA y sus antecedentes: modelo, descubrimiento,
-   seguridad de agentes, debate público, robótica o adopción empresarial argentina. Abre la
+1. El modelo investiga una noticia de IA y sus antecedentes. Puede cubrir avances científicos,
+   legislación, fallos, seguridad, robótica o cambios en el trabajo y la economía. Abre la
    fuente original; medios como iProUP ayudan a encontrar hechos, no sustituyen la verificación.
 2. Redacta una sola nota que ubique pronto al lector y reconstruya la historia, sus antecedentes
-   y su importancia, con fuentes y una imagen pertinente. Guarda JSON e imagen fuera del
+   y su importancia, con fuentes y una foto acreditada. Guarda JSON e imagen fuera del
    repositorio. El ejemplo de formato está en
    `.agents/skills/mragentes-editorial-publisher/assets/note-template.md`.
 3. Ejecuta `python3 scripts/automation/editorial_release.py --input /var/tmp/nota.json --image /var/tmp/portada.jpg`.
@@ -37,9 +36,13 @@ social independiente. El script no llama directamente a Meta o Cloudflare.
 
 ## Estilo editorial
 
-La prioridad editorial es Argentina. Buscá hechos sobre empresas, pymes, universidades, investigación, trabajo, agro, industria y políticas públicas del país. Antes de elegir, compará al menos cinco candidatos por impacto concreto, novedad, utilidad para usuarios o empresas, alcance y evidencia disponible. Priorizá productos que ya se pueden usar, integraciones MCP y agentes que actúan sobre servicios reales, adopción empresarial y cambios que afectan dinero, trabajo o productividad. El MCP de IOL InvertirOnline es un ejemplo del tipo de historia relevante: una capacidad disponible y sus consecuencias, con límites y permisos verificables. Las jornadas, cursos, efemérides y anuncios institucionales quedan detrás de novedades de mayor impacto; sólo elegirlos si hay un resultado o consecuencia excepcional comprobable.
+Escribí para un público argentino. Cubrí las noticias de inteligencia artificial más importantes del mundo y de Argentina. Priorizá avances científicos y técnicos comprobables, resultados de investigación, legislación, fallos, políticas públicas y cambios que afecten el trabajo, los derechos, la economía o el uso de la tecnología. La relevancia de una noticia depende del hecho y de sus consecuencias. Explicá los sistemas e instituciones extranjeras para lectores de Argentina y mencioná los efectos locales cuando estén documentados.
 
-Buscá en varias familias de fuentes: iProUP, El Cronista/Infotechnology, Ámbito, La Nación Tecnología y medios especializados argentinos como Infotecnología o ITSitio. Contrastá con fuentes originales: páginas de producto, documentación técnica, comunicados y responsables de empresas argentinas, fintechs, bancos, proveedores de software y organismos. Buscá también por nombres de productos y términos como MCP, agentes, integraciones y automatización, sin depender de un único medio ni de resultados genéricos sobre IA. Detectá contenido patrocinado y no lo cuentes como corroboración independiente. Registrá en el resumen de la corrida los cinco candidatos con URL, fecha del hecho, fecha de publicación, consecuencia y motivo de selección o descarte. Consultá las notas recientes para evitar repetir temas. La fecha del hecho importa más que la actualización de una página: no presentes un lanzamiento anterior como de hoy. Si faltan novedades recientes, ampliá la ventana de búsqueda local; una herramienta relevante de semanas anteriores puede superar una jornada de ayer. Elegí una noticia internacional sólo cuando tenga impacto concreto y verificable en Argentina y explicá esa relación desde la apertura. No inventes una conexión argentina. La calidad editorial no bloquea la publicación diaria: elegí la mejor historia verificable y publicá.
+Compará al menos cinco candidatos por impacto, novedad, alcance, utilidad y evidencia. Buscá en medios argentinos, incluidos iProUP, El Cronista/Infotechnology, Ámbito, La Nación Tecnología e ITSitio, y en medios internacionales y especializados. Leé fuentes originales y fuentes independientes. Para ciencia, verificá el artículo o prueba, la evaluación independiente y qué sigue abierto. Para legislación y fallos, abrí el texto oficial y distinguí el proyecto, la aprobación, la entrada en vigor y las apelaciones cuando corresponda.
+
+Cubrí un lanzamiento, producto, inversión o evento institucional sólo si hay una consecuencia importante demostrable para lectores, trabajadores o empresas. Tratá los comunicados y los casos del proveedor como afirmaciones interesadas. Descartá notas que dependan de material promocional, promesas de venta o invitaciones a contratar. Usá un tono periodístico y evitá los enlaces comerciales con seguimiento. Incluí los enlaces que el lector necesita para verificar la información.
+
+Preferí las noticias de las últimas 48 horas y ampliá la ventana cuando haya un avance importante aún sin cubrir o una novedad verificable que lo aclare. Separá la fecha del hecho de la fecha de publicación. Consultá las notas recientes para evitar repetir temas. Registrá los cinco candidatos con enlace, ambas fechas, consecuencia y motivo de selección o descarte. Elegí la mejor historia verificable y publicá.
 
 Una edición adicional sólo se prepara por pedido explícito del propietario con
 `--edition <identificador>` (por ejemplo, `--edition iol-mcp`). Conserva la fecha real,
@@ -47,6 +50,8 @@ la nota diaria y el límite de seis rutas; usa una rama y un informe propios con
 del identificador. Repetir el mismo identificador no crea otra entrega; si pertenece a otra
 nota, devuelve `needs_review`. No uses --edition en la corrida diaria ni para eludir un
 resultado remoto incierto. No se agrega otra tarea programada.
+
+Usá fotografías reales del hecho, de archivo o de una biblioteca con licencia verificable, como Wikimedia Commons, Pexels o Unsplash. Priorizá fotos del hecho o del protagonista. Cuando uses una foto de contexto, identificala como tal. Toda portada debe incluir image_credit con creator, source_url y license_url, además de un texto alternativo fiel. Registrá el autor tal como aparece en la fuente, o como desconocido si el archivo así lo indica. Nunca uses una imagen generada con IA.
 
 La nota se escribe para una persona que no conoce el tema. Debe permitir reconstruir qué pasó,
 quiénes participaron, cómo se llegó a la noticia y qué cambia. El interés se sostiene con
@@ -69,6 +74,12 @@ y el título publicado conservan su extensión. Los controles de JSON, URLs púb
 válidos, secretos, idempotencia y confirmación de entrega siguen siendo técnicos.
 
 ## Verificación y recuperación
+
+Si la terminal de la corrida programada no responde, verificá si la instancia terminó de iniciar.
+Cuando la instancia figure conectada, volvé a comprobar el acceso a la terminal. Consultá el
+informe, la rama y el PR en modo lectura antes de deducir el estado de la edición. La lectura
+desde el conector y la verificación de escritura con `gh` son comprobaciones distintas. Si la
+búsqueda integrada falta y el shell funciona, consultá por HTTPS medios y fuentes originales.
 
 - `python3 scripts/automation/editorial_release.py --input ... --image ... --dry-run` prepara y
   valida los seis archivos en un worktree temporal; muestra su ruta y no crea PR.

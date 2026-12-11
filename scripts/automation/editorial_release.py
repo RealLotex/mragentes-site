@@ -235,6 +235,8 @@ def build_note(submission: dict, local_day: date, slug: str, image_name: str) ->
         automation_id=blog_run_id(local_day.isoformat(), slug),
     )
     front["news"] = True
+    if credit := submission.get("image_credit"):
+        front["image_credit"] = credit
     lines = ["---"]
     for key, value in front.items():
         if isinstance(value, list):
@@ -243,6 +245,8 @@ def build_note(submission: dict, local_day: date, slug: str, image_name: str) ->
                 lines.extend(f"  - {_quoted(str(item))}" for item in value)
             else:
                 lines.append(f"{key}: []")
+        elif isinstance(value, dict):
+            lines.append(f"{key}: {json.dumps(value, ensure_ascii=False)}")
         elif isinstance(value, bool):
             lines.append(f"{key}: {str(value).lower()}")
         elif isinstance(value, int):

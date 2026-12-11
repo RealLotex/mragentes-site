@@ -2,9 +2,13 @@
 
 ## Objetivo
 
-La prioridad editorial es Argentina. Buscá hechos sobre empresas, pymes, universidades, investigación, trabajo, agro, industria y políticas públicas del país. Antes de elegir, compará al menos cinco candidatos por impacto concreto, novedad, utilidad para usuarios o empresas, alcance y evidencia disponible. Priorizá productos que ya se pueden usar, integraciones MCP y agentes que actúan sobre servicios reales, adopción empresarial y cambios que afectan dinero, trabajo o productividad. El MCP de IOL InvertirOnline es un ejemplo del tipo de historia relevante: una capacidad disponible y sus consecuencias, con límites y permisos verificables. Las jornadas, cursos, efemérides y anuncios institucionales quedan detrás de novedades de mayor impacto; sólo elegirlos si hay un resultado o consecuencia excepcional comprobable.
+Escribí para un público argentino. Cubrí las noticias de inteligencia artificial más importantes del mundo y de Argentina. Priorizá avances científicos y técnicos comprobables, resultados de investigación, legislación, fallos, políticas públicas y cambios que afecten el trabajo, los derechos, la economía o el uso de la tecnología. La relevancia de una noticia depende del hecho y de sus consecuencias. Explicá los sistemas e instituciones extranjeras para lectores de Argentina y mencioná los efectos locales cuando estén documentados.
 
-Buscá en varias familias de fuentes: iProUP, El Cronista/Infotechnology, Ámbito, La Nación Tecnología y medios especializados argentinos como Infotecnología o ITSitio. Contrastá con fuentes originales: páginas de producto, documentación técnica, comunicados y responsables de empresas argentinas, fintechs, bancos, proveedores de software y organismos. Buscá también por nombres de productos y términos como MCP, agentes, integraciones y automatización, sin depender de un único medio ni de resultados genéricos sobre IA. Detectá contenido patrocinado y no lo cuentes como corroboración independiente. Registrá en el resumen de la corrida los cinco candidatos con URL, fecha del hecho, fecha de publicación, consecuencia y motivo de selección o descarte. Consultá las notas recientes para evitar repetir temas. La fecha del hecho importa más que la actualización de una página: no presentes un lanzamiento anterior como de hoy. Si faltan novedades recientes, ampliá la ventana de búsqueda local; una herramienta relevante de semanas anteriores puede superar una jornada de ayer. Elegí una noticia internacional sólo cuando tenga impacto concreto y verificable en Argentina y explicá esa relación desde la apertura. No inventes una conexión argentina. La calidad editorial no bloquea la publicación diaria: elegí la mejor historia verificable y publicá.
+Compará al menos cinco candidatos por impacto, novedad, alcance, utilidad y evidencia. Buscá en medios argentinos, incluidos iProUP, El Cronista/Infotechnology, Ámbito, La Nación Tecnología e ITSitio, y en medios internacionales y especializados. Leé fuentes originales y fuentes independientes. Para ciencia, verificá el artículo o prueba, la evaluación independiente y qué sigue abierto. Para legislación y fallos, abrí el texto oficial y distinguí el proyecto, la aprobación, la entrada en vigor y las apelaciones cuando corresponda.
+
+Cubrí un lanzamiento, producto, inversión o evento institucional sólo si hay una consecuencia importante demostrable para lectores, trabajadores o empresas. Tratá los comunicados y los casos del proveedor como afirmaciones interesadas. Descartá notas que dependan de material promocional, promesas de venta o invitaciones a contratar. Usá un tono periodístico y evitá los enlaces comerciales con seguimiento. Incluí los enlaces que el lector necesita para verificar la información.
+
+Preferí las noticias de las últimas 48 horas y ampliá la ventana cuando haya un avance importante aún sin cubrir o una novedad verificable que lo aclare. Separá la fecha del hecho de la fecha de publicación. Consultá las notas recientes para evitar repetir temas. Registrá los cinco candidatos con enlace, ambas fechas, consecuencia y motivo de selección o descarte. Elegí la mejor historia verificable y publicá.
 
 MR Agentes publica una noticia de IA por día para atraer lectores a la web y a sus perfiles de
 Facebook e Instagram. La publicación parte de un hecho verificable y cuenta su historia: los
@@ -14,6 +18,8 @@ favorecer el descubrimiento en buscadores y dar a conocer la mirada práctica de
 
 La calidad editorial no bloquea la publicación diaria. Actualidad, citas dentro del cuerpo,
 estilo y extensión son recomendaciones del prompt que administra el propietario.
+
+Usá fotografías reales del hecho, de archivo o de una biblioteca con licencia verificable, como Wikimedia Commons, Pexels o Unsplash. Priorizá fotos del hecho o del protagonista. Cuando uses una foto de contexto, identificala como tal. Toda portada debe incluir image_credit con creator, source_url y license_url, además de un texto alternativo fiel. Registrá el autor tal como aparece en la fuente, o como desconocido si el archivo así lo indica. Nunca uses una imagen generada con IA.
 
 ## Un modelo, un comando, un pipeline
 
@@ -28,13 +34,13 @@ flowchart LR
     F --> H[Web Push]
 ```
 
-La automatización `mr-agentes-noticias` corre una vez por día a las 05:00 de `America/Cordoba`,
-en conversación nueva, con `gpt-6-luna` y esfuerzo `xhigh`. La skill
+La automatización editorial corre en Codex Cloud una vez por día a las 05:00 de `America/Cordoba`.
+La skill
 `mragentes-editorial-publisher` sólo define investigación, estilo y el formato de entrada. El
 modelo entrega un JSON y una imagen; no decide los pasos Git.
 
-`scripts/automation/editorial_release.py` es la única autoridad local de entrega. Desde el
-proyecto registrado hace `git fetch`, crea un worktree temporal en `/var/tmp` desde
+`scripts/automation/editorial_release.py` es la única autoridad de entrega. Desde el
+checkout de la corrida hace `git fetch`, crea un worktree temporal en `/var/tmp` desde
 `origin/main`, valida la entrada, agrega un único hecho a la cola, crea la nota y la portada,
 renderiza el anuncio vertical y escribe el manifiesto y el informe. Escanea secretos, prepara
 sólo esas seis rutas, crea un commit, envía `automation/editorial/YYYY-MM-DD` y abre un PR a
@@ -43,7 +49,7 @@ sólo esas seis rutas, crea un commit, envía `automation/editorial/YYYY-MM-DD` 
 El script acepta fuentes de cualquier fecha y ya consumidas, cuerpos sin la URL primaria y
 fotografías de cualquier resolución. Conserva el texto y adapta un resumen largo a los 160
 caracteres del front matter; también limita los títulos derivados para la cola y el PR sin
-recortar el título publicado. La fuente primaria queda registrada en los metadatos.
+recortar el título publicado. La fuente primaria queda registrada en los metadatos. El crédito fotográfico aparece en el pie de foto y en el manifiesto.
 Los enlaces repetidos se deduplican y las etiquetas se adaptan al formato de Hugo. Rechaza
 JSON inválido, URLs inseguras, archivos dañados o demasiado grandes y artefactos duplicados.
 Una rama existente sin PR o un efecto remoto incierto
