@@ -1,9 +1,6 @@
 name: Automation branch intake
 
 on:
-  push:
-    branches:
-      - automation/editorial/**
   workflow_run:
     workflows:
       - Contract and site CI
@@ -14,42 +11,12 @@ permissions:
   contents: read
 
 jobs:
-  await_connector_pull_request:
-    if: github.event_name == 'push'
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      contents: read
-      pull-requests: read
-    concurrency:
-      group: automation-intake-${{ github.ref }}
-      cancel-in-progress: false
-    env:
-      GH_TOKEN: ${{ github.token }}
-      SOURCE_BRANCH: ${{ github.ref_name }}
-    steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          fetch-depth: 0
-      - name: Await the CI-gated pull request created by the GitHub connector
-        run: |
-          set -euo pipefail
-          for attempt in $(seq 1 36); do
-            if gh pr view "$SOURCE_BRANCH" --repo "$GITHUB_REPOSITORY" --json number >/dev/null 2>&1; then
-              echo "connector-created automation pull request is ready"
-              exit 0
-            fi
-            echo "waiting for the GitHub connector to open the automation pull request ($attempt/36)"
-            sleep 5
-          done
-          echo "::notice::No pull request was created for $SOURCE_BRANCH; leaving the branch untouched without failing the workflow."
-
   merge_verified_automation:
     if: >-
       github.event_name == 'workflow_run' &&
       github.event.workflow_run.conclusion == 'success' &&
       github.event.workflow_run.event == 'pull_request' &&
-      startsWith(github.event.workflow_run.head_branch, 'automation/') &&
+      startsWith(github.event.workflow_run.head_branch, 'automation/editorial/') &&
       github.event.workflow_run.head_repository.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -112,13 +79,11 @@ jobs:
           PR_NUMBER: ${{ steps.verified_pr.outputs.pr_number }}
         run: |
           set -euo pipefail
-          before_sha="$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)"
           gh pr merge "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --squash --delete-branch --match-head-commit "$RUN_HEAD_SHA"
-          after_sha="$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)"
-          if [ "$before_sha" = "$after_sha" ]; then
-            echo "automation merge did not advance main" >&2
-            exit 1
-          fi
+          after_sha="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER" --jq 'select(.merged) | .merge_commit_sha')"
+          [[ "$after_sha" =~ ^[a-f0-9]{40}$ ]]
+          before_sha="$(gh api "repos/$GITHUB_REPOSITORY/commits/$after_sha" --jq '.parents[0].sha')"
+          [[ "$before_sha" =~ ^[a-f0-9]{40}$ ]]
           {
             echo "before_sha=$before_sha"
             echo "after_sha=$after_sha"

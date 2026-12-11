@@ -90,8 +90,8 @@ def test_deploy_owns_both_post_publication_effects_without_dispatch_chains() -> 
     parsed = yaml.safe_load(source)
     jobs = parsed["jobs"]
     assert {"wait_for_publication", "publish_meta", "notify_push"} <= set(jobs)
-    assert jobs["publish_meta"]["needs"] == ["wait_for_publication", "detect_changes"]
-    assert jobs["notify_push"]["needs"] == ["wait_for_publication", "detect_changes"]
+    assert jobs["publish_meta"]["needs"] == ["wait_for_publication", "build"]
+    assert jobs["notify_push"]["needs"] == ["wait_for_publication", "build"]
     assert jobs["publish_meta"]["environment"] == "meta-testing"
     assert jobs["notify_push"]["environment"] == "cloudflare-production"
     assert "scripts.social deliver-note" in source
@@ -106,7 +106,7 @@ def test_only_editorial_branches_enter_the_automation_gate() -> None:
     intake = require_target(
         ".github/workflows/automation-intake.yml", "EDITORIAL-KISS-004"
     ).read_text(encoding="utf-8")
-    assert "automation/editorial/**" in intake
+    assert "startsWith(github.event.workflow_run.head_branch, 'automation/editorial/')" in intake
     for obsolete in (
         "automation/news/**",
         "automation/blog/**",

@@ -116,8 +116,6 @@ def wait_for_release(
                 current = runs[0]
                 if current["status"] == "completed":
                     run_url = f"https://github.com/{REPOSITORY}/actions/runs/{current['databaseId']}"
-                    if current["conclusion"] != "success":
-                        raise RuntimeError(f"deploy failed: {run_url}")
                     detail = json.loads(
                         runner(
                             ["gh", "run", "view", str(current["databaseId"]), "--repo", REPOSITORY,
@@ -125,14 +123,22 @@ def wait_for_release(
                             ROOT,
                         )
                     )
-                    for name in ("deploy", "wait_for_publication", "publish_meta", "notify_push"):
-                        matches = [
-                            job for job in detail["jobs"]
-                            if job["name"] == name or job["name"].startswith(f"{name} (")
-                        ]
-                        if not matches or any(job["conclusion"] != "success" for job in matches):
-                            raise RuntimeError(f"publication jobs did not all succeed: {run_url}")
-                    return f"published: {note_url} (PR: {pr_url}; run: {run_url})"
+                    statuses: dict[str, set[str]] = {}
+                    for job in detail["jobs"]:
+                        name = job["name"].split(" (", 1)[0]
+                        statuses.setdefault(name, set()).add(job["conclusion"] or "unconfirmed")
+                    if statuses.get("deploy") != {"success"}:
+                        raise RuntimeError(f"deploy failed: {run_url}")
+                    if statuses.get("wait_for_publication") != {"success"}:
+                        raise RuntimeError(f"public note could not be verified: {run_url}")
+                    meta = ", ".join(sorted(statuses.get("publish_meta", {"unconfirmed"})))
+                    push = ", ".join(sorted(statuses.get("notify_push", {"unconfirmed"})))
+                    if meta == push == "success":
+                        return f"published: {note_url} (PR: {pr_url}; run: {run_url})"
+                    return (
+                        f"published_partial: {note_url} (Meta: {meta}; Web Push: {push}; "
+                        f"PR: {pr_url}; run: {run_url})"
+                    )
         if attempt + 1 < attempts:
             sleep(interval)
     raise RuntimeError(
@@ -291,6 +297,16 @@ def _release_key(local_day: date, edition: str | None = None) -> str:
     return local_day.isoformat() + (f"-{edition}" if edition is not None else "")
 
 
+def _artifact_paths(local_day: date, slug: str, suffix: str) -> dict[str, str]:
+    return {
+        "manifest": f".automation/blog/{local_day.isoformat()}-{slug}.json",
+        "note": f"content/notas/{slug}.md",
+        "cover": f"static/images/stock/{slug}{suffix}",
+        "announcement": f"static/images/social/notes/{slug}.jpg",
+        "queue": ".automation/news/queue/news-queue.json",
+    }
+
+
 def prepare_release(
     root: Path, submission: dict, image: Path, local_day: date, *, edition: str | None = None,
 ) -> list[str]:
@@ -298,11 +314,12 @@ def prepare_release(
     release_key = _release_key(local_day, edition)
     slug = str(portable_slug(submission["title"], max_component_bytes=120))
     suffix = _check_image(image)
-    cover_rel = f"static/images/stock/{slug}{suffix}"
-    note_rel = f"content/notas/{slug}.md"
-    social_rel = f"static/images/social/notes/{slug}.jpg"
-    queue_rel = ".automation/news/queue/news-queue.json"
-    manifest_rel = f".automation/blog/{local_day.isoformat()}-{slug}.json"
+    artifacts = _artifact_paths(local_day, slug, suffix)
+    cover_rel = artifacts["cover"]
+    note_rel = artifacts["note"]
+    social_rel = artifacts["announcement"]
+    queue_rel = artifacts["queue"]
+    manifest_rel = artifacts["manifest"]
     report_rel = f".automation/reports/editorial-{release_key}.json"
     paths = [queue_rel, note_rel, cover_rel, social_rel, manifest_rel, report_rel]
     for relative in paths[1:]:
@@ -372,13 +389,7 @@ def prepare_release(
             "branch": f"automation/editorial/{release_key}",
             "note_slug": slug,
             "selected_news_ids": [story["id"]],
-            "artifacts": {
-                "manifest": manifest_rel,
-                "note": note_rel,
-                "cover": cover_rel,
-                "announcement": social_rel,
-                "queue": queue_rel,
-            },
+            "artifacts": artifacts,
             "validation": {"local_guards": "green", "ci": "pending"},
             "external_effects": "pending protected merge and deployment",
         },
@@ -386,41 +397,105 @@ def prepare_release(
     return paths
 
 
+def _require_push_permission() -> None:
+    if _run(["gh", "api", f"repos/{REPOSITORY}", "--jq", ".permissions.push"], ROOT) != "true":
+        raise RuntimeError("GitHub account lacks push permission for the repository")
+
+
+def _pull_requests(branch: str) -> list[dict]:
+    return json.loads(_run([
+        "gh", "pr", "list", "--repo", REPOSITORY, "--base", "main", "--head", branch,
+        "--state", "all", "--json", "state,url,headRefOid",
+    ], ROOT))
+
+
+def _open_pull_request(branch: str, commit: str, title: str, body: str) -> str:
+    try:
+        return _run([
+            "gh", "pr", "create", "--repo", REPOSITORY, "--base", "main", "--head", branch,
+            "--title", title[:110], "--body", body,
+        ], ROOT)
+    except RuntimeError:
+        for pr in _pull_requests(branch):
+            if pr["state"] in ("OPEN", "MERGED") and pr["headRefOid"] == commit:
+                return pr["url"]
+        raise
+
+
+def _resume_release(
+    branch: str, commit: str, report_path: str, local_day: date, *, dry_run: bool,
+) -> str:
+    _run(["git", "fetch", "--no-tags", "origin", f"refs/heads/{branch}"], ROOT)
+    report = json.loads(_run(["git", "show", f"{commit}:{report_path}"], ROOT))
+    slug = report.get("note_slug", "")
+    cover = report.get("artifacts", {}).get("cover", "")
+    suffix = Path(cover).suffix
+    if (
+        report.get("branch") != branch or report.get("local_date") != local_day.isoformat()
+        or report.get("status") != "prepared" or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug)
+        or suffix not in (".jpg", ".png")
+    ):
+        raise RuntimeError(f"existing editorial branch has an invalid report: {branch}")
+    artifacts = _artifact_paths(local_day, slug, suffix)
+    if report["artifacts"] != artifacts:
+        raise RuntimeError(f"existing editorial branch has unexpected artifacts: {branch}")
+    parents = _run(["git", "rev-list", "--parents", "-n", "1", commit], ROOT).split()
+    if len(parents) != 2:
+        raise RuntimeError(f"existing editorial branch has an unexpected commit: {branch}")
+    base = parents[1]
+    relationship = _run([
+        "gh", "api", f"repos/{REPOSITORY}/compare/{base}...main", "--jq", ".status",
+    ], ROOT)
+    if relationship not in ("ahead", "identical"):
+        raise RuntimeError(f"existing editorial branch is not based on main: {branch}")
+    changed = _run(["git", "diff", "--name-only", base, commit], ROOT).splitlines()
+    if set(changed) != {report_path, *artifacts.values()}:
+        raise RuntimeError(f"existing editorial branch changes unexpected files: {branch}")
+
+    note_url = f"https://mragentes.com.ar/notas/{slug}/"
+    if dry_run:
+        return f"dry_run_valid: prepared branch {branch} for {note_url}"
+    prs = _pull_requests(branch)
+    if prs:
+        if len(prs) != 1 or prs[0]["headRefOid"] != commit or prs[0]["state"] == "CLOSED":
+            raise RuntimeError(f"existing branch has a conflicting or closed PR: {branch}")
+        url = prs[0]["url"]
+    else:
+        _require_push_permission()
+        url = _open_pull_request(
+            branch, commit, f"Publicación editorial del {local_day.isoformat()}", note_url,
+        )
+    return wait_for_release(url, note_url)
+
+
 def release(
-    input_path: Path, image_path: Path, *, dry_run: bool = False, edition: str | None = None,
+    input_path: Path | None, image_path: Path | None, *,
+    dry_run: bool = False, edition: str | None = None,
 ) -> str:
     local_day = datetime.now(TIMEZONE).date()
     release_key = _release_key(local_day, edition)
+    branch = f"automation/editorial/{release_key}"
+    report_path = f".automation/reports/editorial-{release_key}.json"
+    _run(["git", "fetch", "--no-tags", "origin", "main"], ROOT)
+    if _run(["git", "ls-tree", "--name-only", "origin/main", "--", report_path], ROOT):
+        report = json.loads(_run(["git", "show", f"origin/main:{report_path}"], ROOT))
+        slug = report["note_slug"]
+        if edition and input_path is not None:
+            title = json.loads(input_path.read_text(encoding="utf-8"))["title"]
+            if portable_slug(title, max_component_bytes=120) != slug:
+                raise RuntimeError("edition already belongs to a different note; review it manually")
+        return f"skipped_valid: https://mragentes.com.ar/notas/{slug}/"
+    remote = _run(["git", "ls-remote", "--heads", "origin", f"refs/heads/{branch}"], ROOT)
+    if remote:
+        return _resume_release(branch, remote.split()[0], report_path, local_day, dry_run=dry_run)
+    if input_path is None or image_path is None:
+        raise ValueError("no prepared branch for today; provide --input and --image for a new note")
+
     submission = validate_submission(json.loads(input_path.read_text(encoding="utf-8")), local_day)
     image = image_path.resolve(strict=True)
     _check_image(image)
     slug = str(portable_slug(submission["title"], max_component_bytes=120))
     note_url = f"https://mragentes.com.ar/notas/{slug}/"
-    branch = f"automation/editorial/{release_key}"
-    _run(["git", "fetch", "--no-tags", "origin", "main"], ROOT)
-    remote = _run(["git", "ls-remote", "--heads", "origin", branch], ROOT)
-    if remote:
-        prs = json.loads(
-            _run(
-                [
-                    "gh",
-                    "pr",
-                    "list",
-                    "--repo",
-                    REPOSITORY,
-                    "--head",
-                    branch,
-                    "--state",
-                    "open",
-                    "--json",
-                    "url",
-                ],
-                ROOT,
-            )
-        )
-        if len(prs) == 1:
-            return wait_for_release(prs[0]["url"], note_url)
-        raise RuntimeError("the date's branch exists without one open PR; review it manually")
     temp_parent = Path(tempfile.mkdtemp(prefix="mragentes-editorial-", dir="/var/tmp"))
     worktree = temp_parent / "worktree"
     created = False
@@ -430,12 +505,13 @@ def release(
         created = True
         if _run(["git", "status", "--porcelain"], worktree):
             raise RuntimeError("new editorial worktree is not clean")
-        report = worktree / f".automation/reports/editorial-{release_key}.json"
+        report = worktree / report_path
         if report.exists():
             if edition and json.loads(report.read_text(encoding="utf-8")).get("note_slug") != slug:
                 raise RuntimeError("edition already belongs to a different note; review it manually")
             safe_to_clean = True
-            return "skipped_valid: this edition's report already exists on main"
+            existing_slug = json.loads(report.read_text(encoding="utf-8"))["note_slug"]
+            return f"skipped_valid: https://mragentes.com.ar/notas/{existing_slug}/"
         if edition is None and any(
             f'date: "{local_day.isoformat()}' in path.read_text(encoding="utf-8")
             for path in (worktree / "content/notas").glob("*.md")
@@ -450,12 +526,7 @@ def release(
             raise RuntimeError("staged files differ from the six editorial artifacts")
         if dry_run:
             return f"dry_run_valid: six artifacts at {worktree}"
-        _run(["gh", "auth", "status"], worktree, quiet=True)
-        permission = _run(
-            ["gh", "api", f"repos/{REPOSITORY}", "--jq", ".permissions.push"], worktree
-        )
-        if permission != "true":
-            raise RuntimeError("GitHub account lacks push permission for the repository")
+        _require_push_permission()
         _run(
             [
                 "git",
@@ -469,51 +540,19 @@ def release(
             ],
             worktree,
         )
-        _run(["git", "push", "origin", f"HEAD:refs/heads/{branch}"], worktree)
+        commit = _run(["git", "rev-parse", "HEAD"], worktree)
         try:
-            url = _run(
-                [
-                    "gh",
-                    "pr",
-                    "create",
-                    "--repo",
-                    REPOSITORY,
-                    "--base",
-                    "main",
-                    "--head",
-                    branch,
-                    "--title",
-                    submission["title"][:110],
-                    "--body",
-                    (
-                        f"Nota informativa del {local_day.isoformat()}. "
-                        f"Fuente principal: {submission['source_url']}"
-                    ),
-                ],
-                worktree,
-            )
+            _run(["git", "push", "origin", f"HEAD:refs/heads/{branch}"], worktree)
         except RuntimeError:
-            prs = json.loads(
-                _run(
-                    [
-                        "gh",
-                        "pr",
-                        "list",
-                        "--repo",
-                        REPOSITORY,
-                        "--head",
-                        branch,
-                        "--state",
-                        "open",
-                        "--json",
-                        "url",
-                    ],
-                    worktree,
-                )
-            )
-            if len(prs) != 1:
+            remote = _run(["git", "ls-remote", "--heads", "origin", f"refs/heads/{branch}"], ROOT)
+            if not remote:
                 raise
-            url = prs[0]["url"]
+            safe_to_clean = True
+            return _resume_release(branch, remote.split()[0], report_path, local_day, dry_run=False)
+        url = _open_pull_request(
+            branch, commit, submission["title"],
+            f"Nota informativa del {local_day.isoformat()}. Fuente: {submission['source_url']}",
+        )
         safe_to_clean = True
         return wait_for_release(url, note_url)
     finally:
@@ -524,11 +563,13 @@ def release(
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--input", type=Path, required=True, help="researched story JSON")
-    parser.add_argument("--image", type=Path, required=True, help="JPG or PNG cover")
+    parser.add_argument("--input", type=Path, help="researched story JSON")
+    parser.add_argument("--image", type=Path, help="JPG or PNG cover")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--edition", help="extra edition slug, only on explicit owner request")
     args = parser.parse_args()
+    if (args.input is None) != (args.image is None):
+        parser.error("--input and --image must be provided together")
     try:
         print(release(args.input, args.image, dry_run=args.dry_run, edition=args.edition))
     except (OSError, ValueError, RuntimeError, json.JSONDecodeError) as exc:

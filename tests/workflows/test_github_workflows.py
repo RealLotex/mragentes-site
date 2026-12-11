@@ -62,22 +62,15 @@ def test_ci_has_no_daily_social_draft_branch() -> None:
 @pytest.mark.red_expected
 def test_automation_intake_requires_scoped_branches_and_pr_gate() -> None:
     _, source, parsed = workflow(".github/workflows/automation-intake.yml", "WF-INTAKE-001")
-    for term in (
-        "automation/editorial/**",
-        "await_connector_pull_request",
-        "pull-requests: read",
-    ):
-        assert term in source, trace_message("WF-INTAKE-001", f"intake lacks: {term}")
+    assert set(parsed["on"]) == {"workflow_run"}, trace_message(
+        "WF-INTAKE-001", "a branch push alone should not start a job"
+    )
+    assert set(parsed["jobs"]) == {"merge_verified_automation"}
     assert "git push origin HEAD:main" not in source, trace_message(
         "WF-INTAKE-001", "intake pushes directly to main"
     )
-    await_job = parsed.get("jobs", {}).get("await_connector_pull_request", {})
-    commands = job_run_commands(await_job)
-    assert "gh pr create" not in commands, trace_message(
+    assert "gh pr create" not in source, trace_message(
         "WF-INTAKE-001", "GitHub Actions still tries to create a pull request"
-    )
-    assert "gh pr view" in commands and "No pull request was created" in commands, trace_message(
-        "WF-INTAKE-001", "intake does not wait safely for the connector-created PR"
     )
 
 
@@ -88,13 +81,6 @@ def test_automation_merge_happens_only_after_ci_without_auto_merge_dependency() 
         ".github/workflows/automation-intake.yml", "WF-INTAKE-002"
     )
     _, ci_source, _ = workflow(".github/workflows/ci.yml", "WF-INTAKE-002")
-    await_job = parsed_intake.get("jobs", {}).get("await_connector_pull_request", {})
-    assert await_job.get("permissions") == {
-        "contents": "read",
-        "pull-requests": "read",
-    }, trace_message(
-        "WF-INTAKE-002", "intake can write PRs instead of waiting for the connector"
-    )
     assert "workflow_run" in intake_source and "Contract and site CI" in intake_source, (
         trace_message("WF-INTAKE-002", "intake has no trusted post-CI completion trigger")
     )
@@ -119,7 +105,7 @@ def test_automation_merge_happens_only_after_ci_without_auto_merge_dependency() 
     for term in (
         "github.event.workflow_run.conclusion == 'success'",
         "github.event.workflow_run.event == 'pull_request'",
-        "startsWith(github.event.workflow_run.head_branch, 'automation/')",
+        "startsWith(github.event.workflow_run.head_branch, 'automation/editorial/')",
         "github.event.workflow_run.head_repository.full_name == github.repository",
     ):
         assert term in condition, trace_message(
@@ -156,10 +142,11 @@ def test_automation_merge_happens_only_after_ci_without_auto_merge_dependency() 
     assert "gh workflow run deploy.yml" in merge_commands, trace_message(
         "WF-INTAKE-002", "automation merge does not dispatch the Pages pipeline after a token-originated merge"
     )
-    for term in ("before_sha", "after_sha", "commits/main"):
+    for term in ("before_sha", "after_sha", "merge_commit_sha", ".parents[0].sha"):
         assert term in merge_commands, trace_message(
             "WF-INTAKE-002", f"automation deploy dispatch lacks a verified {term} boundary"
         )
+    assert "commits/main" not in merge_commands
     assert merge_commands.find("gh pr merge") < merge_commands.find("gh workflow run deploy.yml"), trace_message(
         "WF-INTAKE-002", "Pages dispatch must happen only after the exact automation PR merges"
     )
@@ -167,9 +154,10 @@ def test_automation_merge_happens_only_after_ci_without_auto_merge_dependency() 
 
 @pytest.mark.trace("WF-DEPLOY-001")
 @pytest.mark.red_expected
-def test_deploy_runs_tests_before_uploading_pages_artifact() -> None:
+def test_deploy_checks_and_builds_the_same_checkout() -> None:
     _, source, parsed = workflow(".github/workflows/deploy.yml", "WF-DEPLOY-001")
-    ci_job = parsed.get("jobs", {}).get("ci", {})
+    assert "ci" not in parsed["jobs"] and "detect_changes" not in parsed["jobs"]
+    ci_job = parsed["jobs"]["build"]
     ci_steps = ci_job.get("steps", [])
     checkout = ci_steps[0]
     assert checkout.get("with", {}).get("fetch-depth") == "0", trace_message(
@@ -187,7 +175,7 @@ def test_deploy_runs_tests_before_uploading_pages_artifact() -> None:
     test_position = min(
         (
             source.find(term)
-            for term in ("pytest", "npm run test", "needs: ci")
+            for term in ("pytest", "npm run test", "run: hugo --minify")
             if source.find(term) >= 0
         ),
         default=-1,
@@ -196,6 +184,7 @@ def test_deploy_runs_tests_before_uploading_pages_artifact() -> None:
     assert 0 <= test_position < upload_position, trace_message(
         "WF-DEPLOY-001", "Pages artifact is uploaded without a prior test gate"
     )
+    assert ci_commands.index("npm run test") < ci_commands.index("hugo --minify")
 
 
 @pytest.mark.trace("WF-DEPLOY-002")
@@ -234,8 +223,7 @@ def test_deploy_health_gate_precedes_external_effects() -> None:
 @pytest.mark.red_expected
 def test_deploy_detects_only_new_notes_from_git_history() -> None:
     _, source, parsed = workflow(".github/workflows/deploy.yml", "WF-DEPLOY-004")
-    detect_job = parsed.get("jobs", {}).get("detect_changes", {})
-    assert detect_job, trace_message("WF-DEPLOY-004", "deploy lacks a detect_changes job")
+    detect_job = parsed["jobs"]["build"]
     outputs = detect_job.get("outputs", {})
     assert set(outputs) == {"note_slugs"}, trace_message(
         "WF-DEPLOY-004", "detect_changes exposes state beyond new note slugs"
@@ -300,9 +288,9 @@ def test_deploy_never_cancels_an_event_before_its_external_effect_dispatch() -> 
     (
         (
             ".github/workflows/deploy.yml",
-            "detect_changes",
+            "build",
             "scripts.automation.detect_changes",
-            "requirements-publication.lock.txt",
+            "requirements-test.lock.txt",
         ),
         (
             ".github/workflows/deploy.yml",

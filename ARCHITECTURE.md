@@ -4,11 +4,11 @@
 
 Escribí para un público argentino. Cubrí las noticias de inteligencia artificial más importantes del mundo y de Argentina. Priorizá avances científicos y técnicos comprobables, resultados de investigación, legislación, fallos, políticas públicas y cambios que afecten el trabajo, los derechos, la economía o el uso de la tecnología. La relevancia de una noticia depende del hecho y de sus consecuencias. Explicá los sistemas e instituciones extranjeras para lectores de Argentina y mencioná los efectos locales cuando estén documentados.
 
-Compará al menos cinco candidatos por impacto, novedad, alcance, utilidad y evidencia. Buscá en medios argentinos, incluidos iProUP, El Cronista/Infotechnology, Ámbito, La Nación Tecnología e ITSitio, y en medios internacionales y especializados. Leé fuentes originales y fuentes independientes. Para ciencia, verificá el artículo o prueba, la evaluación independiente y qué sigue abierto. Para legislación y fallos, abrí el texto oficial y distinguí el proyecto, la aprobación, la entrada en vigor y las apelaciones cuando corresponda.
+Compará hasta cinco candidatos por impacto, novedad, alcance, utilidad y evidencia cuando haya opciones parecidas. Buscá en medios argentinos, internacionales y especializados. Leé fuentes originales y fuentes independientes. Para ciencia, verificá el artículo o prueba, la evaluación independiente y qué sigue abierto. Para legislación y fallos, abrí el texto oficial y distinguí el proyecto, la aprobación, la entrada en vigor y las apelaciones cuando corresponda.
 
 Cubrí un lanzamiento, producto, inversión o evento institucional sólo si hay una consecuencia importante demostrable para lectores, trabajadores o empresas. Tratá los comunicados y los casos del proveedor como afirmaciones interesadas. Descartá notas que dependan de material promocional, promesas de venta o invitaciones a contratar. Usá un tono periodístico y evitá los enlaces comerciales con seguimiento. Incluí los enlaces que el lector necesita para verificar la información.
 
-Preferí las noticias de las últimas 48 horas y ampliá la ventana cuando haya un avance importante aún sin cubrir o una novedad verificable que lo aclare. Separá la fecha del hecho de la fecha de publicación. Consultá las notas recientes para evitar repetir temas. Registrá los cinco candidatos con enlace, ambas fechas, consecuencia y motivo de selección o descarte. Elegí la mejor historia verificable y publicá.
+Preferí las noticias de las últimas 48 horas y ampliá la ventana si hay poca actualidad. Separá la fecha del hecho de la fecha de publicación y consultá las notas recientes. Si disponés de pocos detalles comprobados, publicá una nota breve con el contexto necesario.
 
 MR Agentes publica una noticia de IA por día para atraer lectores a la web y a sus perfiles de
 Facebook e Instagram. La publicación parte de un hecho verificable y cuenta su historia: los
@@ -52,10 +52,10 @@ caracteres del front matter; también limita los títulos derivados para la cola
 recortar el título publicado. La fuente primaria queda registrada en los metadatos. El crédito fotográfico aparece en el pie de foto y en el manifiesto.
 Los enlaces repetidos se deduplican y las etiquetas se adaptan al formato de Hugo. Rechaza
 JSON inválido, URLs inseguras, archivos dañados o demasiado grandes y artefactos duplicados.
-Una rama existente sin PR o un efecto remoto incierto
-produce `needs_review`. Una nota completa de la fecha produce `skipped_valid`. El comando no
-informa `published:` hasta que el PR se haya integrado y el despliegue y sus jobs externos hayan
-terminado. La fecha local de las notas nuevas se fija a las 00:00 para que Hugo las incluya en
+Una rama preparada se retoma con el comando sin argumentos. El publicador valida las rutas
+del commit y crea el PR si falta. Una nota registrada en main produce `skipped_valid`.
+`published:` confirma la web y los envíos. `published_partial:` confirma la web e identifica
+qué envíos faltan. La fecha local de las notas nuevas se fija a las 00:00 para que Hugo las incluya en
 la publicación de las 05:00.
 
 ## Datos y responsables
@@ -76,8 +76,9 @@ ingesta editorial. Los registros nativos antiguos de blog, social y recuperació
 
 `.github/workflows/ci.yml` prueba contratos Python y JavaScript.
 `.github/workflows/automation-intake.yml` sólo admite `automation/editorial/**` y compara el SHA
-aprobado por CI con el PR antes de integrarlo. Tras el merge, despacha `deploy.yml` para ese rango
-exacto. GitHub Pages publica la web. El health gate espera la URL y la imagen públicas antes de
+aprobado por CI con el PR antes de integrarlo. Tras el merge, despacha `deploy.yml` con ese commit
+y su padre exactos. Un solo job comprueba el checkout, detecta las notas nuevas y construye el
+sitio. GitHub Pages publica la web. El health gate espera la URL y la imagen públicas antes de
 autorizar Meta o push.
 
 Meta permanece en el environment `meta-testing`. Su entrega reconcilia publicaciones previas y

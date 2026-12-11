@@ -8,11 +8,11 @@ ampliar la ventana de búsqueda y publicar la mejor historia verificable disponi
 
 Escribí para un público argentino. Cubrí las noticias de inteligencia artificial más importantes del mundo y de Argentina. Priorizá avances científicos y técnicos comprobables, resultados de investigación, legislación, fallos, políticas públicas y cambios que afecten el trabajo, los derechos, la economía o el uso de la tecnología. La relevancia de una noticia depende del hecho y de sus consecuencias. Explicá los sistemas e instituciones extranjeras para lectores de Argentina y mencioná los efectos locales cuando estén documentados.
 
-Compará al menos cinco candidatos por impacto, novedad, alcance, utilidad y evidencia. Buscá en medios argentinos, incluidos iProUP, El Cronista/Infotechnology, Ámbito, La Nación Tecnología e ITSitio, y en medios internacionales y especializados. Leé fuentes originales y fuentes independientes. Para ciencia, verificá el artículo o prueba, la evaluación independiente y qué sigue abierto. Para legislación y fallos, abrí el texto oficial y distinguí el proyecto, la aprobación, la entrada en vigor y las apelaciones cuando corresponda.
+Compará hasta cinco candidatos por impacto, novedad, alcance, utilidad y evidencia cuando haya opciones parecidas. Buscá en medios argentinos, internacionales y especializados. Leé fuentes originales y fuentes independientes. Para ciencia, verificá el artículo o prueba, la evaluación independiente y qué sigue abierto. Para legislación y fallos, abrí el texto oficial y distinguí el proyecto, la aprobación, la entrada en vigor y las apelaciones cuando corresponda.
 
 Cubrí un lanzamiento, producto, inversión o evento institucional sólo si hay una consecuencia importante demostrable para lectores, trabajadores o empresas. Tratá los comunicados y los casos del proveedor como afirmaciones interesadas. Descartá notas que dependan de material promocional, promesas de venta o invitaciones a contratar. Usá un tono periodístico y evitá los enlaces comerciales con seguimiento. Incluí los enlaces que el lector necesita para verificar la información.
 
-Preferí las noticias de las últimas 48 horas y ampliá la ventana cuando haya un avance importante aún sin cubrir o una novedad verificable que lo aclare. Separá la fecha del hecho de la fecha de publicación. Consultá las notas recientes para evitar repetir temas. Registrá los cinco candidatos con enlace, ambas fechas, consecuencia y motivo de selección o descarte. Elegí la mejor historia verificable y publicá.
+Preferí las noticias de las últimas 48 horas y ampliá la ventana si hay poca actualidad. Separá la fecha del hecho de la fecha de publicación y consultá las notas recientes. Si disponés de pocos detalles comprobados, publicá una nota breve con el contexto necesario.
 
 - Priorizar una noticia de IA de las últimas 48 horas que tenga una historia que
   contar: personas, un problema, decisiones, una solución, un conflicto o una consecuencia.
@@ -97,4 +97,5 @@ El modelo entrega un JSON y un JPG/PNG. El script fijo
 cola, hashes, anuncio social, escaneo, commit y PR. GitHub CI y `deploy.yml` controlan lo demás.
 No exige antigüedad máxima, cita exacta de la URL primaria dentro del cuerpo, extensión editorial,
 resolución mínima ni una fuente nueva. `skipped_valid` sólo corresponde a una nota ya registrada
-en main para ese día. Los límites de seguridad y la confirmación de efectos externos se conservan.
+en main para ese día. Si ya se envió la rama, ejecutar el comando sin argumentos recupera el mismo
+commit. `published_partial:` confirma la nota web y señala los envíos externos pendientes o fallidos.
