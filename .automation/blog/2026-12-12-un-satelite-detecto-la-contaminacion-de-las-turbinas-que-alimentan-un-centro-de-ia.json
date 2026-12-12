@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "run_id": "blog:2026-12-12:un-satelite-detecto-la-contaminacion-de-las-turbinas-que-alimentan-un-centro-de-ia",
+  "status": "prepared",
+  "local_date": "2026-12-12",
+  "created_at": "2026-12-12T08:00:46.379168Z",
+  "artifacts": {
+    "note": {
+      "path": "content/notas/un-satelite-detecto-la-contaminacion-de-las-turbinas-que-alimentan-un-centro-de-ia.md",
+      "sha256": "c15492d9d85d6457ec510ccab3fbf39c6171cc6cad6b245f4d13cbdf05181ae2"
+    },
+    "asset": {
+      "path": "static/images/stock/un-satelite-detecto-la-contaminacion-de-las-turbinas-que-alimentan-un-centro-de-ia.jpg",
+      "sha256": "29bd3c893f3e9e36ab670fa61933fee264195f679e26c261b992ace90f001e0d",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Skyline_of_Memphis,_TN.jpg",
+      "creator": "Quintin Soloviev, Wikimedia Commons",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "announcement": {
+      "path": "static/images/social/notes/un-satelite-detecto-la-contaminacion-de-las-turbinas-que-alimentan-un-centro-de-ia.jpg",
+      "sha256": "d4fc3edd516bf7690f992f80f570890133f880bf14bae66e37ac929bf870e0cf"
+    },
+    "queue": {
+      "path": ".automation/news/queue/news-queue.json",
+      "sha256": "6485ebb825b23d3f6558e76b1f1281cbd167d970bf12a0a024cf5b5e8eb3bdd2"
+    }
+  },
+  "sources": [
+    "https://doi.org/10.1073/pnas.2629795123",
+    "https://news.mit.edu/2026/data-centers-can-produce-pollution-detectable-from-space-1208",
+    "https://www.theguardian.com/technology/2026/dec/11/elon-musk-space-xsi-datacenter-tennessee-pollution"
+  ]
+}
