@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "run_id": "editorial:2026-12-12",
+  "status": "prepared",
+  "local_date": "2026-12-12",
+  "created_at": "2026-12-12T08:00:46.379168Z",
+  "branch": "automation/editorial/2026-12-12",
+  "note_slug": "un-satelite-detecto-la-contaminacion-de-las-turbinas-que-alimentan-un-centro-de-ia",
+  "selected_news_ids": [
+    "news-v1-a696c2ecd246e156"
+  ],
+  "artifacts": {
+    "manifest": ".automation/blog/2026-12-12-un-satelite-detecto-la-contaminacion-de-las-turbinas-que-alimentan-un-centro-de-ia.json",
+    "note": "content/notas/un-satelite-detecto-la-contaminacion-de-las-turbinas-que-alimentan-un-centro-de-ia.md",
+    "cover": "static/images/stock/un-satelite-detecto-la-contaminacion-de-las-turbinas-que-alimentan-un-centro-de-ia.jpg",
+    "announcement": "static/images/social/notes/un-satelite-detecto-la-contaminacion-de-las-turbinas-que-alimentan-un-centro-de-ia.jpg",
+    "queue": ".automation/news/queue/news-queue.json"
+  },
+  "validation": {
+    "local_guards": "green",
+    "ci": "pending"
+  },
+  "external_effects": "pending protected merge and deployment"
+}

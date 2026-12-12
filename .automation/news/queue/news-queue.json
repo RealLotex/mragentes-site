@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": 61,
-  "updated_at": "2026-12-11T08:01:51.373619Z",
+  "revision": 62,
+  "updated_at": "2026-12-12T08:00:46.379168Z",
   "items": [
     {
       "schema_version": 1,
@@ -1838,6 +1838,31 @@
       "consumed_by": "reino-unido-investiga-las-restricciones-de-meta-a-los-asistentes-de-ia-en-whatsapp",
       "consumed_at": "2026-12-11T08:01:51.373619Z",
       "id": "news-v1-6331078b4b76c8b5"
+    },
+    {
+      "schema_version": 1,
+      "title": "Un satélite detectó la contaminación de las turbinas que alimentan un centro de IA",
+      "canonical_url": "https://doi.org/10.1073/pnas.2629795123",
+      "source": "Proceedings of the National Academy of Sciences",
+      "entity": "Proceedings of the National Academy of Sciences",
+      "published_at": "2026-12-08T12:00:00Z",
+      "discovered_at": "2026-12-12T08:00:46.379168Z",
+      "status": "consumed",
+      "evidence": [
+        {
+          "url": "https://doi.org/10.1073/pnas.2629795123",
+          "claim": "Un estudio estimó que las turbinas a gas que alimentan el centro Colossus 2, en Memphis, emitieron unos 870 kg de óxidos de nitrógeno por hora."
+        }
+      ],
+      "tags": [
+        "ia",
+        "centros-de-datos",
+        "energia",
+        "ambiente"
+      ],
+      "consumed_by": "un-satelite-detecto-la-contaminacion-de-las-turbinas-que-alimentan-un-centro-de-ia",
+      "consumed_at": "2026-12-12T08:00:46.379168Z",
+      "id": "news-v1-a696c2ecd246e156"
     }
   ]
 }
