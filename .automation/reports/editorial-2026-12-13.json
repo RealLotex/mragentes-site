@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "run_id": "editorial:2026-12-13",
+  "status": "prepared",
+  "local_date": "2026-12-13",
+  "created_at": "2026-12-13T08:08:53.673590Z",
+  "branch": "automation/editorial/2026-12-13",
+  "note_slug": "anthropic-entrara-al-nasdaq-100-el-21-de-diciembre-que-cambia-para-el-cedear-de-qqq",
+  "selected_news_ids": [
+    "news-v1-5295cebcc36c8c81"
+  ],
+  "artifacts": {
+    "manifest": ".automation/blog/2026-12-13-anthropic-entrara-al-nasdaq-100-el-21-de-diciembre-que-cambia-para-el-cedear-de-qqq.json",
+    "note": "content/notas/anthropic-entrara-al-nasdaq-100-el-21-de-diciembre-que-cambia-para-el-cedear-de-qqq.md",
+    "cover": "static/images/stock/anthropic-entrara-al-nasdaq-100-el-21-de-diciembre-que-cambia-para-el-cedear-de-qqq.jpg",
+    "announcement": "static/images/social/notes/anthropic-entrara-al-nasdaq-100-el-21-de-diciembre-que-cambia-para-el-cedear-de-qqq.jpg",
+    "queue": ".automation/news/queue/news-queue.json"
+  },
+  "validation": {
+    "local_guards": "green",
+    "ci": "pending"
+  },
+  "external_effects": "pending protected merge and deployment"
+}
