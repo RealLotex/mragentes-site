@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "run_id": "blog:2026-12-13:anthropic-entrara-al-nasdaq-100-el-21-de-diciembre-que-cambia-para-el-cedear-de-qqq",
+  "status": "prepared",
+  "local_date": "2026-12-13",
+  "created_at": "2026-12-13T08:08:53.673590Z",
+  "artifacts": {
+    "note": {
+      "path": "content/notas/anthropic-entrara-al-nasdaq-100-el-21-de-diciembre-que-cambia-para-el-cedear-de-qqq.md",
+      "sha256": "90fa87162e37207e16f40047ad71716f3e99fb33d7ec6e31c52d019f05ad7a88"
+    },
+    "asset": {
+      "path": "static/images/stock/anthropic-entrara-al-nasdaq-100-el-21-de-diciembre-que-cambia-para-el-cedear-de-qqq.jpg",
+      "sha256": "3c3212d61dbdb71f90b3edb757ab477a8f8ea24ecc044bfd38ca347cdbbb8f3e",
+      "source_url": "https://commons.wikimedia.org/wiki/File:NASDAQ_Times_Square_-_panoramio.jpg",
+      "creator": "Roman SUZUKI, Wikimedia Commons",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "announcement": {
+      "path": "static/images/social/notes/anthropic-entrara-al-nasdaq-100-el-21-de-diciembre-que-cambia-para-el-cedear-de-qqq.jpg",
+      "sha256": "7f5818f99c401bca3596c4e99c4c65b3c819ce8563d86bd0f8bdbf0c79a09485"
+    },
+    "queue": {
+      "path": ".automation/news/queue/news-queue.json",
+      "sha256": "3d336fd06916c93ddc317d1b6787f1df6594ca54e9804cae22d94f55a13ddbac"
+    }
+  },
+  "sources": [
+    "https://ir.nasdaq.com/news-releases/news-release-details/nasdaq-announces-annual-reconstitution-nasdaq-100-indexr",
+    "https://www.infobae.com/tecno/2026/12/12/anthropic-ingresara-al-nasdaq-100-apenas-un-mes-despues-de-debutar-en-la-bolsa-de-valores/",
+    "https://www.invesco.com/qqq-etf/en/about.html",
+    "https://iol.invertironline.com/titulo/cotizacion/BCBA/QQQ/INVESCO-QQQ-TRUST/",
+    "https://www.byma.com.ar/newsroom/byma-incorpora-el-cedear-de-anthropic"
+  ]
+}

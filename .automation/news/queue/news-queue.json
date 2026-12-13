@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": 62,
-  "updated_at": "2026-12-12T08:00:46.379168Z",
+  "revision": 63,
+  "updated_at": "2026-12-13T08:08:53.673590Z",
   "items": [
     {
       "schema_version": 1,
@@ -1863,6 +1863,31 @@
       "consumed_by": "un-satelite-detecto-la-contaminacion-de-las-turbinas-que-alimentan-un-centro-de-ia",
       "consumed_at": "2026-12-12T08:00:46.379168Z",
       "id": "news-v1-a696c2ecd246e156"
+    },
+    {
+      "schema_version": 1,
+      "title": "Anthropic entrará al Nasdaq-100 el 21 de diciembre. Qué cambia para el CEDEAR de QQQ",
+      "canonical_url": "https://ir.nasdaq.com/news-releases/news-release-details/nasdaq-announces-annual-reconstitution-nasdaq-100-indexr",
+      "source": "Nasdaq Global Indexes",
+      "entity": "Nasdaq Global Indexes",
+      "published_at": "2026-12-11T12:00:00Z",
+      "discovered_at": "2026-12-13T08:08:53.673590Z",
+      "status": "consumed",
+      "evidence": [
+        {
+          "url": "https://ir.nasdaq.com/news-releases/news-release-details/nasdaq-announces-annual-reconstitution-nasdaq-100-indexr",
+          "claim": "Nasdaq confirmó la incorporación de la empresa que desarrolla Claude. El fondo QQQ, que cotiza como CEDEAR en Argentina, sigue el índice."
+        }
+      ],
+      "tags": [
+        "ia",
+        "anthropic",
+        "nasdaq-100",
+        "cedears"
+      ],
+      "consumed_by": "anthropic-entrara-al-nasdaq-100-el-21-de-diciembre-que-cambia-para-el-cedear-de-qqq",
+      "consumed_at": "2026-12-13T08:08:53.673590Z",
+      "id": "news-v1-5295cebcc36c8c81"
     }
   ]
 }
