@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "run_id": "editorial:2026-12-14",
+  "status": "prepared",
+  "local_date": "2026-12-14",
+  "created_at": "2026-12-14T08:04:25.258032Z",
+  "branch": "automation/editorial/2026-12-14",
+  "note_slug": "como-un-sistema-del-mit-mejoro-la-precision-de-una-ia-al-elegir-que-herramienta-usar",
+  "selected_news_ids": [
+    "news-v1-1403e86cd6ae7faf"
+  ],
+  "artifacts": {
+    "manifest": ".automation/blog/2026-12-14-como-un-sistema-del-mit-mejoro-la-precision-de-una-ia-al-elegir-que-herramienta-usar.json",
+    "note": "content/notas/como-un-sistema-del-mit-mejoro-la-precision-de-una-ia-al-elegir-que-herramienta-usar.md",
+    "cover": "static/images/stock/como-un-sistema-del-mit-mejoro-la-precision-de-una-ia-al-elegir-que-herramienta-usar.jpg",
+    "announcement": "static/images/social/notes/como-un-sistema-del-mit-mejoro-la-precision-de-una-ia-al-elegir-que-herramienta-usar.jpg",
+    "queue": ".automation/news/queue/news-queue.json"
+  },
+  "validation": {
+    "local_guards": "green",
+    "ci": "pending"
+  },
+  "external_effects": "pending protected merge and deployment"
+}

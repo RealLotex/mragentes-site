@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": 63,
-  "updated_at": "2026-12-13T08:08:53.673590Z",
+  "revision": 64,
+  "updated_at": "2026-12-14T08:04:25.258032Z",
   "items": [
     {
       "schema_version": 1,
@@ -1888,6 +1888,31 @@
       "consumed_by": "anthropic-entrara-al-nasdaq-100-el-21-de-diciembre-que-cambia-para-el-cedear-de-qqq",
       "consumed_at": "2026-12-13T08:08:53.673590Z",
       "id": "news-v1-5295cebcc36c8c81"
+    },
+    {
+      "schema_version": 1,
+      "title": "Cómo un sistema del MIT mejoró la precisión de una IA al elegir qué herramienta usar",
+      "canonical_url": "https://news.mit.edu/2026/reasoning-system-guides-llms-choose-best-problem-solving-strategy-1210",
+      "source": "MIT News",
+      "entity": "MIT News",
+      "published_at": "2026-12-10T12:00:00Z",
+      "discovered_at": "2026-12-14T08:04:25.258032Z",
+      "status": "consumed",
+      "evidence": [
+        {
+          "url": "https://news.mit.edu/2026/reasoning-system-guides-llms-choose-best-problem-solving-strategy-1210",
+          "claim": "En una serie de pruebas de programación y planificación, AlgoPilot elevó la precisión promedio del modelo Qwen3-8B del 38,4% al 72,9%."
+        }
+      ],
+      "tags": [
+        "ia",
+        "investigacion",
+        "automatizacion",
+        "planificacion"
+      ],
+      "consumed_by": "como-un-sistema-del-mit-mejoro-la-precision-de-una-ia-al-elegir-que-herramienta-usar",
+      "consumed_at": "2026-12-14T08:04:25.258032Z",
+      "id": "news-v1-1403e86cd6ae7faf"
     }
   ]
 }
