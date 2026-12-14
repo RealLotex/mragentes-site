@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "run_id": "blog:2026-12-14:como-un-sistema-del-mit-mejoro-la-precision-de-una-ia-al-elegir-que-herramienta-usar",
+  "status": "prepared",
+  "local_date": "2026-12-14",
+  "created_at": "2026-12-14T08:04:25.258032Z",
+  "artifacts": {
+    "note": {
+      "path": "content/notas/como-un-sistema-del-mit-mejoro-la-precision-de-una-ia-al-elegir-que-herramienta-usar.md",
+      "sha256": "579fedab13b5aad2d889033b3226d25afc13568d366fd569c6f3ae6b9fc8034a"
+    },
+    "asset": {
+      "path": "static/images/stock/como-un-sistema-del-mit-mejoro-la-precision-de-una-ia-al-elegir-que-herramienta-usar.jpg",
+      "sha256": "163eb045f2bf8806fdf3bc7028df6432bd10320f69218c5fb15fb7346b88fdc3",
+      "source_url": "https://commons.wikimedia.org/wiki/File:MIT_Building_10_and_the_Great_Dome,_Cambridge_MA.jpg",
+      "creator": "John Phelan, Wikimedia Commons",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "announcement": {
+      "path": "static/images/social/notes/como-un-sistema-del-mit-mejoro-la-precision-de-una-ia-al-elegir-que-herramienta-usar.jpg",
+      "sha256": "582381b3cd5d392c36cfd74066111dd1e3bac34235badba2633a8b5df072e0ba"
+    },
+    "queue": {
+      "path": ".automation/news/queue/news-queue.json",
+      "sha256": "bde80f1132ddc0d903ef6f1e338eb5c3cad6b64fd53558390df6b6074fb1b10b"
+    }
+  },
+  "sources": [
+    "https://news.mit.edu/2026/reasoning-system-guides-llms-choose-best-problem-solving-strategy-1210",
+    "https://arxiv.org/abs/2611.04079",
+    "https://www.infobae.com/tecno/2026/12/13/el-copiloto-de-la-ia-el-mit-desarrollo-un-sistema-que-decide-como-deben-pensar-los-modelos-de-lenguaje/"
+  ]
+}
