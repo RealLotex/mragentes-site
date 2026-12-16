@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "run_id": "blog:2026-12-16:wikimedia-preve-gastar-us-13-millones-en-equipos-que-papel-tiene-la-ia",
+  "status": "prepared",
+  "local_date": "2026-12-16",
+  "created_at": "2026-12-16T08:02:20.318658Z",
+  "artifacts": {
+    "note": {
+      "path": "content/notas/wikimedia-preve-gastar-us-13-millones-en-equipos-que-papel-tiene-la-ia.md",
+      "sha256": "65a5061a7cda297fb341413f4c877b702b24e7a9c539b6556f0d7b34cca6409e"
+    },
+    "asset": {
+      "path": "static/images/stock/wikimedia-preve-gastar-us-13-millones-en-equipos-que-papel-tiene-la-ia.jpg",
+      "sha256": "69f7b4f7665e807a6a6655b072e9cda0e064b2cfa8a3672079b5b57d71eac98b",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Wikimedia_Foundation_Servers_2015-63.jpg",
+      "creator": "Victor Grigas / Wikimedia Foundation",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "announcement": {
+      "path": "static/images/social/notes/wikimedia-preve-gastar-us-13-millones-en-equipos-que-papel-tiene-la-ia.jpg",
+      "sha256": "0dbe7283bc70f74a7e6dfef2c1de969bdcc626eb3b00c534bc0f0d5c97fe2677"
+    },
+    "queue": {
+      "path": ".automation/news/queue/news-queue.json",
+      "sha256": "71775c05951281bc103cc9e132d85626e54c29e450b090a30e79c67eef0183ac"
+    }
+  },
+  "sources": [
+    "https://diff.wikimedia.org/2026/12/11/skyrocketing-hardware-costs-what-this-means-for-the-wikimedia-communities-in-2027-and-beyond/",
+    "https://diff.wikimedia.org/2025/04/01/how-crawlers-impact-the-operations-of-the-wikimedia-projects/",
+    "https://www.infobae.com/tecno/2026/12/16/wikipedia-enfrenta-un-doble-problema-sus-equipos-cuestan-el-triple-y-los-bots-de-ia-saturan-su-web/"
+  ]
+}

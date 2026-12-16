@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": 65,
-  "updated_at": "2026-12-15T08:04:57.382325Z",
+  "revision": 66,
+  "updated_at": "2026-12-16T08:02:20.318658Z",
   "items": [
     {
       "schema_version": 1,
@@ -1938,6 +1938,31 @@
       "consumed_by": "argentina-y-estados-unidos-firmaron-un-memorando-sobre-ia-que-se-acordo-en-el-g20",
       "consumed_at": "2026-12-15T08:04:57.382325Z",
       "id": "news-v1-c0630584c3486770"
+    },
+    {
+      "schema_version": 1,
+      "title": "Wikimedia prevé gastar US$13 millones en equipos. Qué papel tiene la IA",
+      "canonical_url": "https://diff.wikimedia.org/2026/12/11/skyrocketing-hardware-costs-what-this-means-for-the-wikimedia-communities-in-2027-and-beyond/",
+      "source": "Fundación Wikimedia",
+      "entity": "Fundación Wikimedia",
+      "published_at": "2026-12-11T12:00:00Z",
+      "discovered_at": "2026-12-16T08:02:20.318658Z",
+      "status": "consumed",
+      "evidence": [
+        {
+          "url": "https://diff.wikimedia.org/2026/12/11/skyrocketing-hardware-costs-what-this-means-for-the-wikimedia-communities-in-2027-and-beyond/",
+          "claim": "La fundación que sostiene Wikipedia atribuye el encarecimiento a la demanda de hardware. También debe atender picos de tráfico de bots."
+        }
+      ],
+      "tags": [
+        "ia",
+        "wikipedia",
+        "infraestructura",
+        "datos"
+      ],
+      "consumed_by": "wikimedia-preve-gastar-us-13-millones-en-equipos-que-papel-tiene-la-ia",
+      "consumed_at": "2026-12-16T08:02:20.318658Z",
+      "id": "news-v1-127a824590af54da"
     }
   ]
 }
