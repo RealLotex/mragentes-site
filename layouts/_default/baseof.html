@@ -9,7 +9,13 @@
        desincronizando. */ -}}
 {{- $desc := .Description | default .Summary | default site.Params.description | plainify | truncate 158 }}
 {{- $title := cond .IsHome (printf "%s — automatización y agentes de IA en Gálvez, Santa Fe" site.Title) (printf "%s · %s" .Title site.Title) }}
-{{- $img := absURL (.Params.image | default "/faviconhand512.png") }}
+{{- $socialImage := .Params.image | default "/images/social-preview.png" }}
+{{- $imageAlt := .Params.image_alt | default .Title }}
+{{- if or (eq $socialImage "/faviconhand512.png") (eq $socialImage "/images/social-preview.png") }}
+  {{- $socialImage = "/images/social-preview.png" }}
+  {{- $imageAlt = "MR Agentes: automatización, datos e inteligencia artificial" }}
+{{- end }}
+{{- $img := absURL $socialImage }}
 
 <title>{{ $title }}</title>
 <meta name="description" content="{{ $desc }}">
@@ -63,7 +69,7 @@
 <meta property="og:site_name" content="{{ site.Title }}">
 <meta property="og:locale" content="es_AR">
 <meta property="og:image" content="{{ $img }}">
-<meta property="og:image:alt" content="{{ .Params.image_alt | default .Title }}">
+<meta property="og:image:alt" content="{{ $imageAlt }}">
 {{- if $isNote }}
 <meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
 {{- range .Params.tags }}<meta property="article:tag" content="{{ . }}">{{ end }}
