@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "run_id": "editorial:2026-12-17",
+  "status": "prepared",
+  "local_date": "2026-12-17",
+  "created_at": "2026-12-17T08:03:18.213844Z",
+  "branch": "automation/editorial/2026-12-17",
+  "note_slug": "google-permitira-desactivar-las-respuestas-de-ia-del-buscador-en-escuelas-y-cuentas-de-menores",
+  "selected_news_ids": [
+    "news-v1-643d1ed033c7b34c"
+  ],
+  "artifacts": {
+    "manifest": ".automation/blog/2026-12-17-google-permitira-desactivar-las-respuestas-de-ia-del-buscador-en-escuelas-y-cuentas-de-menores.json",
+    "note": "content/notas/google-permitira-desactivar-las-respuestas-de-ia-del-buscador-en-escuelas-y-cuentas-de-menores.md",
+    "cover": "static/images/stock/google-permitira-desactivar-las-respuestas-de-ia-del-buscador-en-escuelas-y-cuentas-de-menores.jpg",
+    "announcement": "static/images/social/notes/google-permitira-desactivar-las-respuestas-de-ia-del-buscador-en-escuelas-y-cuentas-de-menores.jpg",
+    "queue": ".automation/news/queue/news-queue.json"
+  },
+  "validation": {
+    "local_guards": "green",
+    "ci": "pending"
+  },
+  "external_effects": "pending protected merge and deployment"
+}

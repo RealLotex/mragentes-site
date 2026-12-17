@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": 66,
-  "updated_at": "2026-12-16T08:02:20.318658Z",
+  "revision": 67,
+  "updated_at": "2026-12-17T08:03:18.213844Z",
   "items": [
     {
       "schema_version": 1,
@@ -1963,6 +1963,31 @@
       "consumed_by": "wikimedia-preve-gastar-us-13-millones-en-equipos-que-papel-tiene-la-ia",
       "consumed_at": "2026-12-16T08:02:20.318658Z",
       "id": "news-v1-127a824590af54da"
+    },
+    {
+      "schema_version": 1,
+      "title": "Google permitirá desactivar las respuestas de IA del buscador en escuelas y cuentas de menores",
+      "canonical_url": "https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-will-require-google-pay-record-1-billion-settle-charges-it-violated-childrens-privacy-law",
+      "source": "Comisión Federal de Comercio de Estados Unidos",
+      "entity": "Comisión Federal de Comercio de Estados Unidos",
+      "published_at": "2026-12-16T12:00:00Z",
+      "discovered_at": "2026-12-17T08:03:18.213844Z",
+      "status": "consumed",
+      "evidence": [
+        {
+          "url": "https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-will-require-google-pay-record-1-billion-settle-charges-it-violated-childrens-privacy-law",
+          "claim": "Tras un acuerdo por US$1.000 millones en Estados Unidos, Google anunció que escuelas y familias podrán elegir una versión del buscador sin respuestas de IA."
+        }
+      ],
+      "tags": [
+        "ia",
+        "educacion",
+        "privacidad",
+        "google"
+      ],
+      "consumed_by": "google-permitira-desactivar-las-respuestas-de-ia-del-buscador-en-escuelas-y-cuentas-de-menores",
+      "consumed_at": "2026-12-17T08:03:18.213844Z",
+      "id": "news-v1-643d1ed033c7b34c"
     }
   ]
 }
