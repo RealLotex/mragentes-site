@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "run_id": "blog:2026-12-17:google-permitira-desactivar-las-respuestas-de-ia-del-buscador-en-escuelas-y-cuentas-de-menores",
+  "status": "prepared",
+  "local_date": "2026-12-17",
+  "created_at": "2026-12-17T08:03:18.213844Z",
+  "artifacts": {
+    "note": {
+      "path": "content/notas/google-permitira-desactivar-las-respuestas-de-ia-del-buscador-en-escuelas-y-cuentas-de-menores.md",
+      "sha256": "1e1ebf9e4acb629a3b84b1f67b3ab03098eabb230b771d9cc85e73fcfdfd8f85"
+    },
+    "asset": {
+      "path": "static/images/stock/google-permitira-desactivar-las-respuestas-de-ia-del-buscador-en-escuelas-y-cuentas-de-menores.jpg",
+      "sha256": "4d7efe6ba00441cedd293ec8a972d1e73d1d94c594e2eb7aca26815b2b01fd70",
+      "source_url": "https://commons.wikimedia.org/wiki/File:The_Apex_Building,_headquarters_of_the_Federal_Trade_Commission,_on_Constitution_Avenue_and_7th_Streets_in_Washington,_D.C.jpg",
+      "creator": "Harrison Keely",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "announcement": {
+      "path": "static/images/social/notes/google-permitira-desactivar-las-respuestas-de-ia-del-buscador-en-escuelas-y-cuentas-de-menores.jpg",
+      "sha256": "dff05f08ba4b72f866d2b061431310ff5fee632e7e56ad3200e1e72b0aa74454"
+    },
+    "queue": {
+      "path": ".automation/news/queue/news-queue.json",
+      "sha256": "8d349871bd0d5890a1f9beb8a1a130b2a49048a573b07de09687ae39e3eb76c1"
+    }
+  },
+  "sources": [
+    "https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-will-require-google-pay-record-1-billion-settle-charges-it-violated-childrens-privacy-law",
+    "https://www.ftc.gov/system/files/ftc_gov/pdf/2423011-Alphabet-StipulatedOrder.pdf",
+    "https://blog.google/products-and-platforms/products/education/ai-products-controls/",
+    "https://apnews.com/article/google-artificial-intelligence-education-students-39f1e77e7fe235b8b00e10af06ef8b27",
+    "https://www.infobae.com/tecno/2026/12/17/google-permitira-que-padres-y-escuelas-usen-su-buscador-sin-el-modo-ia/"
+  ]
+}
