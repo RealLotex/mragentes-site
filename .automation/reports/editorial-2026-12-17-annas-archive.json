@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "run_id": "editorial:2026-12-17:annas-archive",
+  "status": "prepared",
+  "local_date": "2026-12-17",
+  "created_at": "2026-12-17T10:41:53.039122Z",
+  "branch": "automation/editorial/2026-12-17-annas-archive",
+  "note_slug": "cayo-annas-archive-la-biblioteca-que-la-industria-de-la-ia-no-puede-dar-por-ajena",
+  "selected_news_ids": [
+    "news-v1-67833418ece02597"
+  ],
+  "artifacts": {
+    "manifest": ".automation/blog/2026-12-17-cayo-annas-archive-la-biblioteca-que-la-industria-de-la-ia-no-puede-dar-por-ajena.json",
+    "note": "content/notas/cayo-annas-archive-la-biblioteca-que-la-industria-de-la-ia-no-puede-dar-por-ajena.md",
+    "cover": "static/images/stock/cayo-annas-archive-la-biblioteca-que-la-industria-de-la-ia-no-puede-dar-por-ajena.jpg",
+    "announcement": "static/images/social/notes/cayo-annas-archive-la-biblioteca-que-la-industria-de-la-ia-no-puede-dar-por-ajena.jpg",
+    "queue": ".automation/news/queue/news-queue.json"
+  },
+  "validation": {
+    "local_guards": "green",
+    "ci": "pending"
+  },
+  "external_effects": "pending protected merge and deployment"
+}

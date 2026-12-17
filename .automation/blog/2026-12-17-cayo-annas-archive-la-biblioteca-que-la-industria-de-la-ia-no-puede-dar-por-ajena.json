@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "run_id": "blog:2026-12-17:cayo-annas-archive-la-biblioteca-que-la-industria-de-la-ia-no-puede-dar-por-ajena",
+  "status": "prepared",
+  "local_date": "2026-12-17",
+  "created_at": "2026-12-17T10:41:53.039122Z",
+  "artifacts": {
+    "note": {
+      "path": "content/notas/cayo-annas-archive-la-biblioteca-que-la-industria-de-la-ia-no-puede-dar-por-ajena.md",
+      "sha256": "a41793bf3a35f4fa6ad2d7a01f1827aad085d8cc941e561726c8a32d58c803a8"
+    },
+    "asset": {
+      "path": "static/images/stock/cayo-annas-archive-la-biblioteca-que-la-industria-de-la-ia-no-puede-dar-por-ajena.jpg",
+      "sha256": "9ee559a02277e371639574290d216583dd6f56970b90cf2300b4f30e26e94b29",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Library_book_stacks.jpg",
+      "creator": "Gwyneth Perry",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "announcement": {
+      "path": "static/images/social/notes/cayo-annas-archive-la-biblioteca-que-la-industria-de-la-ia-no-puede-dar-por-ajena.jpg",
+      "sha256": "905f21ba1a86c4d20c36c36a09e8d8ba48e9fe6cd8afa7c64e58d308c7be2d2e"
+    },
+    "queue": {
+      "path": ".automation/news/queue/news-queue.json",
+      "sha256": "66125022c960b580923de4bc41b4a6d56a11b820426d4de705c6908a87d9f920"
+    }
+  },
+  "sources": [
+    "https://annas-archive.gl/",
+    "https://www.justice.gov/usao-edny/pr/two-russian-nationals-charged-running-massive-e-book-piracy-website",
+    "https://docs.justia.com/cases/federal/district-courts/new-york/nysdce/1:2026cv00002/655608/41",
+    "https://docs.justia.com/cases/federal/district-courts/new-york/nysdce/1:2026cv01850/659133/25",
+    "https://docs.justia.com/cases/federal/district-courts/california/candce/3:2023cv03417/415175/598",
+    "https://payauthors.com/court/68325563/gov.uscourts.cand.426191.321.0.pdf",
+    "https://chatgptiseatingtheworld.com/wp-content/uploads/2026/02/Judge-Stein-ruling-on-waiver-Feb-6-2026.pdf",
+    "https://law.justia.com/cases/federal/district-courts/california/candce/4:2024cv05417/434709/680/",
+    "https://docs.jstor.org/",
+    "https://swartz-report.mit.edu/faq.html",
+    "https://www.justice.gov/usao-ma/pr/statement-united-states-attorney-carmen-m-ortiz-regarding-death-aaron-swartz"
+  ]
+}

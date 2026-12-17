@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": 67,
-  "updated_at": "2026-12-17T08:03:18.213844Z",
+  "revision": 68,
+  "updated_at": "2026-12-17T10:41:53.039122Z",
   "items": [
     {
       "schema_version": 1,
@@ -1988,6 +1988,30 @@
       "consumed_by": "google-permitira-desactivar-las-respuestas-de-ia-del-buscador-en-escuelas-y-cuentas-de-menores",
       "consumed_at": "2026-12-17T08:03:18.213844Z",
       "id": "news-v1-643d1ed033c7b34c"
+    },
+    {
+      "schema_version": 1,
+      "title": "Cayó Anna’s Archive: la biblioteca que la industria de la IA no puede dar por ajena",
+      "canonical_url": "https://annas-archive.gl/",
+      "source": "Anna’s Archive",
+      "entity": "Anna’s Archive",
+      "published_at": "2026-12-16T12:00:00Z",
+      "discovered_at": "2026-12-17T10:41:53.039122Z",
+      "status": "consumed",
+      "evidence": [
+        {
+          "url": "https://annas-archive.gl/",
+          "claim": "Anna’s Archive perdió acceso a sus servidores. Los expedientes muestran qué descargaron Meta, OpenAI, Anthropic y NVIDIA, y qué no se sabe del cierre."
+        }
+      ],
+      "tags": [
+        "Derechos de autor",
+        "Inteligencia artificial",
+        "Libros"
+      ],
+      "consumed_by": "cayo-annas-archive-la-biblioteca-que-la-industria-de-la-ia-no-puede-dar-por-ajena",
+      "consumed_at": "2026-12-17T10:41:53.039122Z",
+      "id": "news-v1-67833418ece02597"
     }
   ]
 }
