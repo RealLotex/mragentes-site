@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": 68,
-  "updated_at": "2026-12-17T10:41:53.039122Z",
+  "revision": 69,
+  "updated_at": "2026-12-18T08:09:10.807888Z",
   "items": [
     {
       "schema_version": 1,
@@ -2012,6 +2012,32 @@
       "consumed_by": "cayo-annas-archive-la-biblioteca-que-la-industria-de-la-ia-no-puede-dar-por-ajena",
       "consumed_at": "2026-12-17T10:41:53.039122Z",
       "id": "news-v1-67833418ece02597"
+    },
+    {
+      "schema_version": 1,
+      "title": "HSBC restringe las operaciones de agentes de IA en las cuentas de sus clientes",
+      "canonical_url": "https://www.hsbc.com/news-and-views/views/hsbc-views/ai-agents-are-coming-safety-must-come-first",
+      "source": "HSBC",
+      "entity": "HSBC",
+      "published_at": "2026-12-16T12:00:00Z",
+      "discovered_at": "2026-12-18T08:09:10.807888Z",
+      "status": "consumed",
+      "evidence": [
+        {
+          "url": "https://www.hsbc.com/news-and-views/views/hsbc-views/ai-agents-are-coming-safety-must-come-first",
+          "claim": "El banco británico restringe las transacciones con agentes externos y propone reglas para los permisos. Cómo funciona un caso argentino."
+        }
+      ],
+      "tags": [
+        "ia",
+        "agentes",
+        "banca",
+        "fintech",
+        "privacidad"
+      ],
+      "consumed_by": "hsbc-restringe-las-operaciones-de-agentes-de-ia-en-las-cuentas-de-sus-clientes",
+      "consumed_at": "2026-12-18T08:09:10.807888Z",
+      "id": "news-v1-8dea99ccdd6de2e3"
     }
   ]
 }

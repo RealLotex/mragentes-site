@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "run_id": "editorial:2026-12-18",
+  "status": "prepared",
+  "local_date": "2026-12-18",
+  "created_at": "2026-12-18T08:09:10.807888Z",
+  "branch": "automation/editorial/2026-12-18",
+  "note_slug": "hsbc-restringe-las-operaciones-de-agentes-de-ia-en-las-cuentas-de-sus-clientes",
+  "selected_news_ids": [
+    "news-v1-8dea99ccdd6de2e3"
+  ],
+  "artifacts": {
+    "manifest": ".automation/blog/2026-12-18-hsbc-restringe-las-operaciones-de-agentes-de-ia-en-las-cuentas-de-sus-clientes.json",
+    "note": "content/notas/hsbc-restringe-las-operaciones-de-agentes-de-ia-en-las-cuentas-de-sus-clientes.md",
+    "cover": "static/images/stock/hsbc-restringe-las-operaciones-de-agentes-de-ia-en-las-cuentas-de-sus-clientes.jpg",
+    "announcement": "static/images/social/notes/hsbc-restringe-las-operaciones-de-agentes-de-ia-en-las-cuentas-de-sus-clientes.jpg",
+    "queue": ".automation/news/queue/news-queue.json"
+  },
+  "validation": {
+    "local_guards": "green",
+    "ci": "pending"
+  },
+  "external_effects": "pending protected merge and deployment"
+}
