@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "run_id": "blog:2026-12-19:como-el-conicet-uso-ia-y-voluntarios-para-seguir-diez-colonias-de-pinguinos-del-atlantico-sur",
+  "status": "prepared",
+  "local_date": "2026-12-19",
+  "created_at": "2026-12-19T08:02:43.877706Z",
+  "artifacts": {
+    "note": {
+      "path": "content/notas/como-el-conicet-uso-ia-y-voluntarios-para-seguir-diez-colonias-de-pinguinos-del-atlantico-sur.md",
+      "sha256": "02608fa903552c6b3e644b44b3817add3d23a2347c94da683d938b0861416645"
+    },
+    "asset": {
+      "path": "static/images/stock/como-el-conicet-uso-ia-y-voluntarios-para-seguir-diez-colonias-de-pinguinos-del-atlantico-sur.jpg",
+      "sha256": "3539e34c3f3f832de00856d88d62b4fecaa145a2bd3fcdc5ec7a3faa977c2e99",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Rockhopper-Colony.jpg",
+      "creator": "Ben Tubby",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/"
+    },
+    "announcement": {
+      "path": "static/images/social/notes/como-el-conicet-uso-ia-y-voluntarios-para-seguir-diez-colonias-de-pinguinos-del-atlantico-sur.jpg",
+      "sha256": "56ba6fb5c5da9e2a11beeae13c091166768ca5f85744829f090dbf5244b8a099"
+    },
+    "queue": {
+      "path": ".automation/news/queue/news-queue.json",
+      "sha256": "74f5e3b8201aa06150086ec89cde67b6a2158bb9abadc9e556c14d39446d3f65"
+    }
+  },
+  "sources": [
+    "https://www.conicet.gov.ar/combinan-ia-y-ciencia-ciudadana-para-el-monitoreo-de-pinguinos-vulnerables-en-la-region-austral/",
+    "https://doi.org/10.1038/s41598-026-54931-0",
+    "https://www.rionegro.com.ar/sociedad/como-lograron-monitorear-a-los-pinguinos-del-atlantico-sur-con-inteligencia-artificial-y-voluntarios-de-todo-el-mundo-4841222/",
+    "https://www.zooniverse.org/projects/penguintom79/penguin-watch"
+  ]
+}

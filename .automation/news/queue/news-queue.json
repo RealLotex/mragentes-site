@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": 69,
-  "updated_at": "2026-12-18T08:09:10.807888Z",
+  "revision": 70,
+  "updated_at": "2026-12-19T08:02:43.877706Z",
   "items": [
     {
       "schema_version": 1,
@@ -2038,6 +2038,32 @@
       "consumed_by": "hsbc-restringe-las-operaciones-de-agentes-de-ia-en-las-cuentas-de-sus-clientes",
       "consumed_at": "2026-12-18T08:09:10.807888Z",
       "id": "news-v1-8dea99ccdd6de2e3"
+    },
+    {
+      "schema_version": 1,
+      "title": "Cómo el CONICET usó IA y voluntarios para seguir diez colonias de pingüinos del Atlántico Sur",
+      "canonical_url": "https://www.conicet.gov.ar/combinan-ia-y-ciencia-ciudadana-para-el-monitoreo-de-pinguinos-vulnerables-en-la-region-austral/",
+      "source": "CONICET",
+      "entity": "CONICET",
+      "published_at": "2026-12-17T12:00:00Z",
+      "discovered_at": "2026-12-19T08:02:43.877706Z",
+      "status": "consumed",
+      "evidence": [
+        {
+          "url": "https://www.conicet.gov.ar/combinan-ia-y-ciencia-ciudadana-para-el-monitoreo-de-pinguinos-vulnerables-en-la-region-austral/",
+          "claim": "Cámaras automáticas, un programa que cuenta aves y voluntarios permitieron detectar cambios en el calendario reproductivo de dos especies vulnerables."
+        }
+      ],
+      "tags": [
+        "ia",
+        "ciencia",
+        "conicet",
+        "conservacion",
+        "argentina"
+      ],
+      "consumed_by": "como-el-conicet-uso-ia-y-voluntarios-para-seguir-diez-colonias-de-pinguinos-del-atlantico-sur",
+      "consumed_at": "2026-12-19T08:02:43.877706Z",
+      "id": "news-v1-0cc4504168f8ea62"
     }
   ]
 }
