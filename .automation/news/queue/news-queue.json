@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": 70,
-  "updated_at": "2026-12-19T08:02:43.877706Z",
+  "revision": 71,
+  "updated_at": "2026-12-21T08:07:21.297829Z",
   "items": [
     {
       "schema_version": 1,
@@ -2064,6 +2064,32 @@
       "consumed_by": "como-el-conicet-uso-ia-y-voluntarios-para-seguir-diez-colonias-de-pinguinos-del-atlantico-sur",
       "consumed_at": "2026-12-19T08:02:43.877706Z",
       "id": "news-v1-0cc4504168f8ea62"
+    },
+    {
+      "schema_version": 1,
+      "title": "El Senado de EE. UU. aprueba controles más estrictos para exportar chips de IA",
+      "canonical_url": "https://www.banking.senate.gov/newsroom/minority/warren-statement-on-passage-of-export-control-bills/",
+      "source": "Comisión Bancaria del Senado de Estados Unidos",
+      "entity": "Comisión Bancaria del Senado de Estados Unidos",
+      "published_at": "2026-12-20T12:00:00Z",
+      "discovered_at": "2026-12-21T08:07:21.297829Z",
+      "status": "consumed",
+      "evidence": [
+        {
+          "url": "https://www.banking.senate.gov/newsroom/minority/warren-statement-on-passage-of-export-control-bills/",
+          "claim": "La iniciativa apunta a las ventas de chips avanzados a China, su destino final y los equipos para fabricarlos. Todavía debe pasar por la Cámara baja."
+        }
+      ],
+      "tags": [
+        "ia",
+        "chips",
+        "regulacion",
+        "estados-unidos",
+        "china"
+      ],
+      "consumed_by": "el-senado-de-ee-uu-aprueba-controles-mas-estrictos-para-exportar-chips-de-ia",
+      "consumed_at": "2026-12-21T08:07:21.297829Z",
+      "id": "news-v1-312aff76e33ef9bd"
     }
   ]
 }
