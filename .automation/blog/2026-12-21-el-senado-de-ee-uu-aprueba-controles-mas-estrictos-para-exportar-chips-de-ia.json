@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "run_id": "blog:2026-12-21:el-senado-de-ee-uu-aprueba-controles-mas-estrictos-para-exportar-chips-de-ia",
+  "status": "prepared",
+  "local_date": "2026-12-21",
+  "created_at": "2026-12-21T08:07:21.297829Z",
+  "artifacts": {
+    "note": {
+      "path": "content/notas/el-senado-de-ee-uu-aprueba-controles-mas-estrictos-para-exportar-chips-de-ia.md",
+      "sha256": "38d439831905a854dff7aeae9e82a416e0959c8eb344cfdb272a324cb218a388"
+    },
+    "asset": {
+      "path": "static/images/stock/el-senado-de-ee-uu-aprueba-controles-mas-estrictos-para-exportar-chips-de-ia.jpg",
+      "sha256": "19a3be6aee33fdf7c6043044386c268b4fba35f6c981882ba82b740b8a0da470",
+      "source_url": "https://commons.wikimedia.org/wiki/File:United_States_Capitol_-_west_front.jpg",
+      "creator": "Architect of the Capitol",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "announcement": {
+      "path": "static/images/social/notes/el-senado-de-ee-uu-aprueba-controles-mas-estrictos-para-exportar-chips-de-ia.jpg",
+      "sha256": "05153bd825eee2cfc0b11fc9c9c4d1f5d2474a76cff4e069910ecbb84e0ea0bf"
+    },
+    "queue": {
+      "path": ".automation/news/queue/news-queue.json",
+      "sha256": "cbff040f6f1e9431de65115cfa05d2dd72c4cd9b95a93bfc2eb2eebafaf1e372"
+    }
+  },
+  "sources": [
+    "https://www.banking.senate.gov/newsroom/minority/warren-statement-on-passage-of-export-control-bills/",
+    "https://apnews.com/article/nvidia-lutnick-huang-export-controls-ai-chips-154d0d0aa1d72b540fdd49ca5e1e7cac",
+    "https://www.theguardian.com/us-news/2026/dec/20/senate-passes-chip-export-control-bill-nvidia"
+  ]
+}
