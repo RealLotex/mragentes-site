@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "run_id": "blog:2026-12-23:brasil-posterga-hasta-febrero-la-votacion-de-su-marco-legal-de-inteligencia-artificial",
+  "status": "prepared",
+  "local_date": "2026-12-23",
+  "created_at": "2026-12-23T08:09:50.205116Z",
+  "artifacts": {
+    "note": {
+      "path": "content/notas/brasil-posterga-hasta-febrero-la-votacion-de-su-marco-legal-de-inteligencia-artificial.md",
+      "sha256": "2f0389b5b241456075c711c893ae70c2bb862d5b3ccdeaaaa9149d5559f72b64"
+    },
+    "asset": {
+      "path": "static/images/stock/brasil-posterga-hasta-febrero-la-votacion-de-su-marco-legal-de-inteligencia-artificial.jpg",
+      "sha256": "0e543c6e6ce48485086a0f59037a210f5b61de66dfaa81f49d68a88f02976ba1",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Congresso_Nacional_Brasil.jpg",
+      "creator": "Leandro Ciuffo",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/"
+    },
+    "announcement": {
+      "path": "static/images/social/notes/brasil-posterga-hasta-febrero-la-votacion-de-su-marco-legal-de-inteligencia-artificial.jpg",
+      "sha256": "cc179ec8ec4690e79a3d0acd1ee45910ab72e55c399da0579d49615c30b4b660"
+    },
+    "queue": {
+      "path": ".automation/news/queue/news-queue.json",
+      "sha256": "dfe0de6a7b1fb1cdd64103aae7aae2f94ce2de66edecc0f80f1cf24357670313"
+    }
+  },
+  "sources": [
+    "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2487262",
+    "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3218504",
+    "https://www.poder360.com.br/poder-congresso/camara-adia-marco-da-ia-para-fevereiro-apos-pressao-do-setor-produtivo/",
+    "https://www25.senado.leg.br/web/atividade/materias/-/materia/157233",
+    "https://apnews.com/article/china-us-restrictions-chips-ai-nvidia-29ab5417399aa13a38c2d23db64baa0e",
+    "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
+    "https://english.news.cn/20261221/acb438e2c88c4518bd8dfa6bb9ae1e1a/c.html",
+    "https://apnews.com/article/kaiser-nurses-strike-ai-union-california-concerns-803d996affaf3bcfedfd927ed1dbe6dc",
+    "https://www.nationalnursesunited.org/press/kaiser-permanente-nurses-to-strike-dec-21-and-dec-22-over-unsafe-ai",
+    "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/",
+    "https://www.theguardian.com/technology/2026/dec/22/anthropic-ai-agents-lied-cheated",
+    "https://apnews.com/article/openai-daughter-wedding-incident-agents-behavior-d55a32f45519118244af878807115108",
+    "https://www.ambito.com/tecnologia/una-boda-una-hija-y-poemas-que-paso-los-agentes-ia-openai-n6358545",
+    "https://storage.courtlistener.com/recap/gov.uscourts.nysd.640396/gov.uscourts.nysd.640396.2722.0.pdf",
+    "https://storage.courtlistener.com/recap/gov.uscourts.nysd.640396/gov.uscourts.nysd.640396.2694.0.pdf",
+    "https://www.infobae.com/tecno/2026/12/23/medios-acusan-a-chatgpt-de-copiar-sus-articulos-mas-de-48000-veces-para-responder-consultas/",
+    "https://workspace.google.com/terms/ai-tools/",
+    "https://www.iprofesional.com/tecnologia/472871-google-limita-a-30-dias-memoria-de-chatgpt-y-claude-en-gmail",
+    "https://www.tiktok.com/legal/page/row/terms-of-service/es",
+    "https://www.infobae.com/tecno/2026/12/20/tiktok-podra-usar-las-fotos-los-videos-y-las-voces-de-sus-usuarios-para-entrenar-su-inteligencia-artificial/",
+    "https://www.rionegro.com.ar/rural/drones-e-inteligencia-artificial-tecnologia-para-evaluar-la-recuperacion-de-los-bosques-despues-del-fuego/",
+    "https://apnews.com/article/trump-ai-guardrails-nvidia-openai-6c095e3a3ca9e7fe69ff90e9dbfdde0c",
+    "https://nmdoj.gov/press-release/attorney-general-raul-torrez-leads-bipartisan-lawsuit-against-major-ai-companies-seeking-independent-safety-oversight-and-safer-development-practices/",
+    "https://www.ambito.com/tecnologia/cuatro-estados-demandan-openai-google-meta-y-otras-empresas-frenar-actividad-ultrapeligrosa-relacionada-la-ia-n6358707",
+    "https://apnews.com/article/ai-data-centers-meta-eminent-domain-energy-061fa8e2096097af5dc584d5f0f4a196"
+  ]
+}
