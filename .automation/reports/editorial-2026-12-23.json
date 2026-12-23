@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "run_id": "editorial:2026-12-23",
+  "status": "prepared",
+  "local_date": "2026-12-23",
+  "created_at": "2026-12-23T08:09:50.205116Z",
+  "branch": "automation/editorial/2026-12-23",
+  "note_slug": "brasil-posterga-hasta-febrero-la-votacion-de-su-marco-legal-de-inteligencia-artificial",
+  "selected_news_ids": [
+    "news-v1-71871f6653b73919"
+  ],
+  "artifacts": {
+    "manifest": ".automation/blog/2026-12-23-brasil-posterga-hasta-febrero-la-votacion-de-su-marco-legal-de-inteligencia-artificial.json",
+    "note": "content/notas/brasil-posterga-hasta-febrero-la-votacion-de-su-marco-legal-de-inteligencia-artificial.md",
+    "cover": "static/images/stock/brasil-posterga-hasta-febrero-la-votacion-de-su-marco-legal-de-inteligencia-artificial.jpg",
+    "announcement": "static/images/social/notes/brasil-posterga-hasta-febrero-la-votacion-de-su-marco-legal-de-inteligencia-artificial.jpg",
+    "queue": ".automation/news/queue/news-queue.json"
+  },
+  "validation": {
+    "local_guards": "green",
+    "ci": "pending"
+  },
+  "external_effects": "pending protected merge and deployment"
+}
