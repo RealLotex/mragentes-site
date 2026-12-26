@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "run_id": "editorial:2026-12-26",
+  "status": "prepared",
+  "local_date": "2026-12-26",
+  "created_at": "2026-12-26T08:05:06.298981Z",
+  "branch": "automation/editorial/2026-12-26",
+  "note_slug": "un-tribunal-de-amsterdam-prohibe-la-venta-de-los-anteojos-de-meta-en-los-paises-bajos",
+  "selected_news_ids": [
+    "news-v1-74d7456cbc1ca9bc"
+  ],
+  "artifacts": {
+    "manifest": ".automation/blog/2026-12-26-un-tribunal-de-amsterdam-prohibe-la-venta-de-los-anteojos-de-meta-en-los-paises-bajos.json",
+    "note": "content/notas/un-tribunal-de-amsterdam-prohibe-la-venta-de-los-anteojos-de-meta-en-los-paises-bajos.md",
+    "cover": "static/images/stock/un-tribunal-de-amsterdam-prohibe-la-venta-de-los-anteojos-de-meta-en-los-paises-bajos.jpg",
+    "announcement": "static/images/social/notes/un-tribunal-de-amsterdam-prohibe-la-venta-de-los-anteojos-de-meta-en-los-paises-bajos.jpg",
+    "queue": ".automation/news/queue/news-queue.json"
+  },
+  "validation": {
+    "local_guards": "green",
+    "ci": "pending"
+  },
+  "external_effects": "pending protected merge and deployment"
+}
