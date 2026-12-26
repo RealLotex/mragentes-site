@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "run_id": "blog:2026-12-26:un-tribunal-de-amsterdam-prohibe-la-venta-de-los-anteojos-de-meta-en-los-paises-bajos",
+  "status": "prepared",
+  "local_date": "2026-12-26",
+  "created_at": "2026-12-26T08:05:06.298981Z",
+  "artifacts": {
+    "note": {
+      "path": "content/notas/un-tribunal-de-amsterdam-prohibe-la-venta-de-los-anteojos-de-meta-en-los-paises-bajos.md",
+      "sha256": "508487c36a1b642961ba7f4def82591484a6eced900d8133087544c4a90dcd1e"
+    },
+    "asset": {
+      "path": "static/images/stock/un-tribunal-de-amsterdam-prohibe-la-venta-de-los-anteojos-de-meta-en-los-paises-bajos.jpg",
+      "sha256": "eca8672d2532c2dc312c2857860d7775eb3e8af2177a87fb03529531b33ce8c0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Ray-Ban_Meta_Gen_1_smart_glasses_with_charging_case.jpg",
+      "creator": "CCadio",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "announcement": {
+      "path": "static/images/social/notes/un-tribunal-de-amsterdam-prohibe-la-venta-de-los-anteojos-de-meta-en-los-paises-bajos.jpg",
+      "sha256": "9bde955eef32d3320b6b6f9b1a5be8043de0881dd7843eaa27a84efa650f10f0"
+    },
+    "queue": {
+      "path": ".automation/news/queue/news-queue.json",
+      "sha256": "3315f4a1cea3c6ea04766410debb6bed19d8550fc3a8f3f95904bc4078173b87"
+    }
+  },
+  "sources": [
+    "https://www.rechtspraak.nl/organisatie-en-contact/organisatie/rechtbanken/rechtbank-amsterdam/nieuws/2026/12/verkoop-meta-bril-in-nederland-verboden",
+    "https://apnews.com/article/18dbbeb3bfd5f4401945d70ae9c43b5f",
+    "https://www.consumentenbond.nl/acties-claims/acties/meta-stop-met-camerabril",
+    "https://www.oogvereniging.nl/nieuws/verkoopverbod-meta-bril-treft-blinden-en-slechtzienden/",
+    "https://www.lanacion.com.ar/economia/IA/como-un-tribunal-penal-de-moron-utiliza-ia-para-evitar-demoras-judiciales-nid23122026/",
+    "https://laciudadweb.com.ar/moron-un-tribunal-penal-incorporo-inteligencia-artificial-para-acelerar-el-tramite-de-causas-judicializadas/",
+    "https://www.argentina.gob.ar/noticias/el-ministerio-de-justicia-presento-la-estrategia-de-inteligencia-artificial-en-la-justicia",
+    "https://www.mundoia.com.ar/justicia-estrategia-inteligencia-artificial-supervision-humana/",
+    "https://www.nysenate.gov/legislation/bills/2025/A11560",
+    "https://www.wamc.org/news/2026-12-24/ny-gov-hochul-cuts-deal-to-sign-data-center-moratorium-bill",
+    "https://www.govinfo.gov/app/details/BILLS-119s6088enr",
+    "https://apnews.com/article/315ba62255081296ea4ecfecb404d7b1",
+    "https://www.mof.gov.sg/news-resources/newsroom/appointment-of-inspector-to-investigate-megaspeed-international-pte--ltd--and-3-other-companies/",
+    "https://www.bernama.com/en/region/news.php?id=2651693",
+    "https://www.courtlistener.com/docket/71883091/232/entrepreneur-media-llc-v-meta-platforms-inc/",
+    "https://thenextweb.com/news/meta-ai-publishers-traffic-entrepreneur-court-filing",
+    "https://github.com/google-deepmind/MultiVerse",
+    "https://www.infobae.com/tecno/2026/12/25/los-mejores-agentes-de-ia-fallan-en-cerca-de-un-tercio-de-las-tareas-cotidianas-segun-google-deepmind/",
+    "https://openai.com/index/surprising-agent-behavior-in-eim1/",
+    "https://www.orlandohealth.com/updates",
+    "https://www.infobae.com/estados-unidos/2026/12/25/orlando-health-confirmo-que-un-ciberataque-con-una-herramienta-de-ia-lleva-cinco-dias-afectando-sus-sistemas/",
+    "https://apnews.com/article/3d10f19c663c16ac63dac554bcf4830f"
+  ]
+}

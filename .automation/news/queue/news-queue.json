@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": 72,
-  "updated_at": "2026-12-23T08:09:50.205116Z",
+  "revision": 73,
+  "updated_at": "2026-12-26T08:05:06.298981Z",
   "items": [
     {
       "schema_version": 1,
@@ -2115,6 +2115,32 @@
       "consumed_by": "brasil-posterga-hasta-febrero-la-votacion-de-su-marco-legal-de-inteligencia-artificial",
       "consumed_at": "2026-12-23T08:09:50.205116Z",
       "id": "news-v1-71871f6653b73919"
+    },
+    {
+      "schema_version": 1,
+      "title": "Un tribunal de Ámsterdam prohíbe la venta de los anteojos de Meta en los Países Bajos",
+      "canonical_url": "https://www.rechtspraak.nl/organisatie-en-contact/organisatie/rechtbanken/rechtbank-amsterdam/nieuws/2026/12/verkoop-meta-bril-in-nederland-verboden",
+      "source": "Tribunal de Ámsterdam",
+      "entity": "Tribunal de Ámsterdam",
+      "published_at": "2026-12-24T12:00:00Z",
+      "discovered_at": "2026-12-26T08:05:06.298981Z",
+      "status": "consumed",
+      "evidence": [
+        {
+          "url": "https://www.rechtspraak.nl/organisatie-en-contact/organisatie/rechtbanken/rechtbank-amsterdam/nieuws/2026/12/verkoop-meta-bril-in-nederland-verboden",
+          "claim": "Una orden provisional frena la venta de los anteojos con cámara y limita el uso de grabaciones para entrenar IA. Meta anunció que apelará."
+        }
+      ],
+      "tags": [
+        "Inteligencia artificial",
+        "Privacidad",
+        "Regulación",
+        "Argentina",
+        "Agentes de IA"
+      ],
+      "consumed_by": "un-tribunal-de-amsterdam-prohibe-la-venta-de-los-anteojos-de-meta-en-los-paises-bajos",
+      "consumed_at": "2026-12-26T08:05:06.298981Z",
+      "id": "news-v1-74d7456cbc1ca9bc"
     }
   ]
 }
